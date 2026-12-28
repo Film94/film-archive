@@ -1,0 +1,221 @@
+{
+  "updatedAt": "2026-12-28",
+  "activeDirectShops": [
+    {
+      "name": "필름공구",
+      "url": "https://www.film09.com",
+      "type": "전문몰",
+      "shippingPolicy": "3,000원 (100,000원 이상 무료)",
+      "notes": "국내 정식 판매 · 자사몰(film09.com) 자동 조회 가능 / 스마트스토어(smartstore.naver.com/film09)는 자동 조회 차단으로 대표 URL만 기록",
+      "smartStoreUrl": "https://smartstore.naver.com/film09"
+    },
+    {
+      "name": "엘리카메라",
+      "url": "https://www.allycamera.com",
+      "type": "전문몰",
+      "shippingPolicy": "상품별 상이",
+      "notes": "국내 필름 전문점"
+    },
+    {
+      "name": "29CM",
+      "url": "https://www.29cm.co.kr",
+      "type": "편집숍",
+      "shippingPolicy": "3,000원 (150,000원 이상 무료, 대한코포레이션 기준)",
+      "notes": "코닥 포트라 400 35mm 국내 판매처"
+    },
+    {
+      "name": "엑스캅터",
+      "url": "https://xcopter.com",
+      "type": "전문몰",
+      "shippingPolicy": "상품별 상이",
+      "notes": "일포드·흑백 필름 취급"
+    },
+    {
+      "name": "월드포토",
+      "url": "https://e-worldphoto.co.kr",
+      "type": "전문몰",
+      "shippingPolicy": "3,000원 별도",
+      "notes": "해외구매대행/직구 표기 주의 확인 필요 (포트라 800, 후지 C200)"
+    },
+    {
+      "name": "루트카메라",
+      "url": "https://www.root-camera.com",
+      "type": "전문몰",
+      "shippingPolicy": "기본 3,500원 (제주 +3,400원 / 도서산간 +4,400원)",
+      "sampleUrl": "https://www.root-camera.com/shop_view/?idx=7984",
+      "notes": "국내 자사몰(자동 조회 가능 · 상호 (주) 영앤아날로그 / 루트샵). 전달된 idx=7984는 필름이 아닌 필름카메라 본체(코니카 C35 EF3 *블루 컬러, 295,000원, 품절)이므로 films.json에 미추가."
+    }
+  ],
+  "manualMappingCandidates": [
+    {
+      "name": "novasis (노바시스)",
+      "url": "https://smartstore.naver.com/novasis",
+      "sampleProductUrl": "https://smartstore.naver.com/novasis/products/12539692740",
+      "scope": "전체 필름 참고 대상",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "코닥컬러 100 (35mm) 등 전체 취급 필름 참고 스토어. 자동 조회 차단으로 수동 매핑 대상.",
+      "sampleProductUrls": [
+        "https://smartstore.naver.com/novasis/products/12539692740",
+        "https://smartstore.naver.com/novasis/products/10493827412"
+      ]
+    },
+    {
+      "name": "폴카메라 (Paul Camera)",
+      "url": "https://smartstore.naver.com/paulcamera",
+      "sampleProductUrl": "https://smartstore.naver.com/paulcamera/products/12601308061",
+      "scope": "전체 필름 참고 대상",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "코닥컬러 100 (35mm) 등 전체 취급 필름 참고 스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "수석필름 (Waterstone Film and Camera)",
+      "url": "https://smartstore.naver.com/waterstone-film-and-camera",
+      "sampleProductUrl": "https://smartstore.naver.com/waterstone-film-and-camera/products/12712544775",
+      "scope": "전체 필름 참고 대상",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "코닥컬러 100 (35mm)·영화용 리스풀 등 전체 취급 필름 참고 스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "film_shop 스마트스토어 (중네스틸)",
+      "url": "https://smartstore.naver.com/film_shop/products/7966963521",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "사용자 제공 중네스틸(씨네스틸 400D 계열) 상품 직링크. 자동 조회 차단으로 수동 확인 대상."
+    },
+    {
+      "name": "필름09 스마트스토어",
+      "url": "https://smartstore.naver.com/film09",
+      "scope": "전체 필름 참고 대상",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "필름공구(film09.com) 공식 스마트스토어. 개별 /products/... URL 자동 조회 차단으로 기존 자사몰 직링크 유지."
+    },
+    {
+      "name": "포토트리 (Pototree)",
+      "url": "https://smartstore.naver.com/pototree/products/13942703102",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "사용자 참고 개별 상품 URL. 자동 조회 차단으로 수동 확인 대상."
+    },
+    {
+      "name": "pof 스마트스토어",
+      "url": "https://smartstore.naver.com/pof",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "glories 스마트스토어",
+      "url": "https://smartstore.naver.com/glories",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "instax-shop 스마트스토어",
+      "url": "https://smartstore.naver.com/instax-shop",
+      "sampleProductUrl": "https://smartstore.naver.com/instax-shop/products/13717183276",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "easyyoun 스마트스토어",
+      "url": "https://smartstore.naver.com/easyyoun",
+      "sampleProductUrl": "https://smartstore.naver.com/easyyoun/products/7966024304",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "filmstudio 스마트스토어",
+      "url": "https://smartstore.naver.com/filmstudio",
+      "sampleProductUrl": "https://smartstore.naver.com/filmstudio/products/5294357613",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "novasis 추가 상품",
+      "url": "https://smartstore.naver.com/novasis/products/10493827412",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "기존 등록 novasis 스토어의 추가 상품 직링크 (자동 조회 차단)"
+    },
+    {
+      "name": "instax-shop 대표 상품",
+      "url": "https://smartstore.naver.com/instax-shop/products/13717183276",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "instax-shop 대표 상품 직링크 (자동 조회 차단)"
+    },
+    {
+      "name": "easyyoun 대표 상품",
+      "url": "https://smartstore.naver.com/easyyoun/products/7966024304",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "easyyoun 대표 상품 직링크 (자동 조회 차단)"
+    },
+    {
+      "name": "filmstudio 대표 상품",
+      "url": "https://smartstore.naver.com/filmstudio/products/5294357613",
+      "scope": "개별 상품 참고",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "filmstudio 대표 상품 직링크 (자동 조회 차단)"
+    },
+    {
+      "name": "saeki 스마트스토어 (세기P&C/세기몰)",
+      "url": "https://smartstore.naver.com/saeki",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "세기P&C/세기몰 공식 스마트스토어 · 전체 필름 참고 대상. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "slowlens 스마트스토어",
+      "url": "https://smartstore.naver.com/slowlens",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "엘리카메라 스마트스토어 (allycamera)",
+      "url": "https://smartstore.naver.com/allycamera",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "엘리카메라 공식 스마트스토어 · 전체 필름 참고 대상. 자동 조회 차단으로 수동 매핑 대상 (자사몰 allycamera.com은 정상 조회)."
+    },
+    {
+      "name": "디레트로 스마트스토어 (dretro)",
+      "url": "https://smartstore.naver.com/dretro",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "디에스엘알스토어 스마트스토어 (dslrstore)",
+      "url": "https://smartstore.naver.com/dslrstore",
+      "scope": "all_films",
+      "platform": "네이버 스마트스토어",
+      "autoFetchStatus": "blocked",
+      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    }
+  ]
+}

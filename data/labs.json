@@ -1,0 +1,395 @@
+{
+  "updatedAt": "2026-12-28",
+  "totalCount": 25,
+  "labs": [
+    {
+      "id": "lab-seoul-filmlog",
+      "name": "필름로그 서울",
+      "region": "서울",
+      "area": "중구",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8"
+    },
+    {
+      "id": "lab-seoul-ally",
+      "name": "엘리카메라",
+      "region": "서울",
+      "area": "마포구",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%98%EB%A6%AC%EC%B9%B4%EB%A9%94%EB%9D%BC"
+    },
+    {
+      "id": "lab-seoul-photomaru",
+      "name": "포토마루",
+      "region": "서울",
+      "area": "서대문구",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%EB%A7%88%EB%A3%A8"
+    },
+    {
+      "id": "lab-seoul-mangwoo",
+      "name": "망우삼림",
+      "region": "서울",
+      "area": "중구",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%9D%EC%9A%B0%EC%82%BC%EB%A6%BC"
+    },
+    {
+      "id": "lab-seoul-photopia",
+      "name": "포토피아",
+      "region": "서울",
+      "area": "중구",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%ED%94%BC%EC%95%84"
+    },
+    {
+      "id": "lab-seoul-13536",
+      "name": "일삼오삼육",
+      "region": "서울",
+      "area": "종로구",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%BC%EC%82%BC%EC%98%A4%EC%82%BC%EC%9C%A1"
+    },
+    {
+      "id": "lab-seoul-yeonnam",
+      "name": "연남 필름",
+      "region": "서울",
+      "area": "마포구",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%B0%EB%82%A8%ED%95%84%EB%A6%84"
+    },
+    {
+      "id": "lab-seoul-bw",
+      "name": "B&W 흑백 현상소",
+      "region": "서울",
+      "area": "중구",
+      "types": [
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20B%26W%20%ED%9D%91%EB%B0%B1%ED%98%84%EC%83%81%EC%86%8C"
+    },
+    {
+      "id": "lab-seoul-hertz35",
+      "name": "헤르츠삼오 홍대점",
+      "region": "서울",
+      "area": "마포구",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%ED%99%8D%EB%8C%80%EC%A0%90"
+    },
+    {
+      "id": "lab-seoul-eastman",
+      "name": "이스트만랩",
+      "region": "서울",
+      "area": "중구",
+      "types": [
+        "컬러",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%EB%9E%A9"
+    },
+    {
+      "id": "lab-gg-dretro",
+      "name": "디레트로",
+      "region": "경기",
+      "area": "경기",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EB%94%94%EB%A0%88%ED%8A%B8%EB%A1%9C"
+    },
+    {
+      "id": "lab-gg-suwon",
+      "name": "수원 칼라 현상소",
+      "region": "경기",
+      "area": "수원",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%88%98%EC%9B%90%EC%B9%BC%EB%9D%BC%ED%98%84%EC%83%81%EC%86%8C"
+    },
+    {
+      "id": "lab-gg-moran",
+      "name": "모란 현상소",
+      "region": "경기",
+      "area": "성남",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%B1%EB%82%A8%20%EB%AA%A8%EB%9E%80%ED%98%84%EC%83%81%EC%86%8C"
+    },
+    {
+      "id": "lab-gg-pangyo",
+      "name": "판교 코닥",
+      "region": "경기",
+      "area": "성남",
+      "types": [
+        "컬러"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%84%B1%EB%82%A8%20%ED%8C%90%EA%B5%90%20%EC%BD%94%EB%8B%A5"
+    },
+    {
+      "id": "lab-dg-the35mm",
+      "name": "the 35mm",
+      "region": "대구",
+      "area": "대구",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm"
+    },
+    {
+      "id": "lab-dg-daegucolor",
+      "name": "대구 칼라",
+      "region": "대구",
+      "area": "대구",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%8C%80%EA%B5%AC%EC%B9%BC%EB%9D%BC"
+    },
+    {
+      "id": "lab-dg-hertz35",
+      "name": "헤르츠삼오 대구점",
+      "region": "대구",
+      "area": "대구",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%8C%80%EA%B5%AC%EC%A0%90"
+    },
+    {
+      "id": "lab-dg-88film",
+      "name": "88필름",
+      "region": "대구",
+      "area": "대구",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%2088%ED%95%84%EB%A6%84"
+    },
+    {
+      "id": "lab-bs-ganji",
+      "name": "간지사진관",
+      "region": "부산",
+      "area": "부산",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B0%84%EC%A7%80%EC%82%AC%EC%A7%84%EA%B4%80"
+    },
+    {
+      "id": "lab-bs-topic",
+      "name": "토픽칼라",
+      "region": "부산",
+      "area": "부산",
+      "types": [
+        "컬러",
+        "흑백",
+        "슬라이드"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%86%A0%ED%94%BD%EC%B9%BC%EB%9D%BC"
+    },
+    {
+      "id": "lab-bs-hertz35",
+      "name": "헤르츠삼오 부산점",
+      "region": "부산",
+      "area": "부산",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%B6%80%EC%82%B0%EC%A0%90"
+    },
+    {
+      "id": "lab-bs-hwamok",
+      "name": "화목포토",
+      "region": "부산",
+      "area": "부산",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%99%94%EB%AA%A9%ED%8F%AC%ED%86%A0"
+    },
+    {
+      "id": "lab-jj-jejufilm",
+      "name": "제주필름",
+      "region": "제주",
+      "area": "제주",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84"
+    },
+    {
+      "id": "lab-jj-filmlog",
+      "name": "필름로그 제주",
+      "region": "제주",
+      "area": "제주시",
+      "types": [
+        "컬러",
+        "흑백",
+        "영화용"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC"
+    },
+    {
+      "id": "lab-jj-dongbang",
+      "name": "동방사진관",
+      "region": "제주",
+      "area": "제주",
+      "types": [
+        "컬러",
+        "흑백"
+      ],
+      "formats": [
+        "35mm",
+        "120mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%8F%99%EB%B0%A9%EC%82%AC%EC%A7%84%EA%B4%80"
+    }
+  ]
+}
