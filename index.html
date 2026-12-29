@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>필름 아카이브</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=djlt9k4krg"></script>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script>
+    window._labMapAuthFailed = false;
+    window._labMapScriptError = false;
+    window.navermap_authFailure = function () {
+      window._labMapAuthFailed = true;
+      if (typeof window.__handleLabMapAuthFailure === "function") {
+        window.__handleLabMapAuthFailure();
+      }
+    };
+  </script>
+  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=djlt9k4krg" onerror="window._labMapScriptError = true;"></script>
   <style>
     :root {
       --bg: #FBFBFD;
@@ -2572,12 +2583,12 @@
       overflow-y: auto;
       background: #FFFFFF;
       border-radius: 24px;
-      padding: 22px 22px 20px;
+      padding: 20px 22px 18px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
       border: 1px solid rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .lab-modal-head {
       display: flex;
@@ -2614,9 +2625,19 @@
       flex-shrink: 0;
     }
     .lab-modal-close:hover { background: #E5E5EA; }
+    .lab-modal-head,
+    .lab-modal-info,
+    .lab-modal-table-wrap,
+    .lab-modal-footer {
+      flex-shrink: 0;
+    }
     .lab-modal-map {
+      display: block;
+      flex: 0 0 220px;
+      flex-shrink: 0;
       width: 100%;
-      height: 230px;
+      height: 220px;
+      min-height: 220px;
       border-radius: 16px;
       overflow: hidden;
       background: #F2F2F7;
@@ -2625,10 +2646,12 @@
       z-index: 1;
     }
     .lab-map-fallback {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 20;
       width: 100%;
       height: 100%;
+      box-sizing: border-box;
       background: #F5F5F7;
       display: flex;
       flex-direction: column;
@@ -2637,6 +2660,7 @@
       gap: 8px;
       color: #48484A;
       font-size: 13px;
+      line-height: 1.5;
       padding: 18px;
       text-align: center;
     }
@@ -7296,7 +7320,7 @@
                 <h2 class="lab-name">${escapeHtml(l.name)}</h2>
                 <span class="lab-region-pill">${escapeHtml(l.region)}</span>
               </div>
-              <div class="lab-area">${escapeHtml(l.area || "")}${l.address ? " · " + escapeHtml(l.address) : ""}</div>
+              <div class="lab-area">${escapeHtml(l.area || "")}</div>
               <div class="lab-card-top-tags">
                 ${(l.types || []).map(t => `<span class="${pillClass(t)}">${escapeHtml(t)}</span>`).join("")}
                 ${(l.formats || []).map(fm => `<span class="lab-pill-badge lab-pill-fmt">${escapeHtml(fm)}</span>`).join("")}
@@ -7861,13 +7885,14 @@
       mapEl.innerHTML = `<div class="lab-map-fallback"><div>${msg}</div><div style="font-size:12px;color:#6E6E73;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
     }
 
-    window.navermap_authFailure = function () {
+    window.__handleLabMapAuthFailure = function () {
       _labMapAuthFailed = true;
       const mapEl = document.getElementById("labModalMap");
       if (mapEl) {
-        renderLabMapFallback(mapEl, "네이버 지도 인증 대기 중입니다. (Web 서비스 URL: <strong>https://film94.github.io</strong>)");
+        renderLabMapFallback(mapEl, "네이버 지도 인증이 필요합니다. (Web 서비스 URL에 <strong>https://film94.github.io</strong> 등록 확인)");
       }
     };
+    window.navermap_authFailure = window.__handleLabMapAuthFailure;
 
     function showLabToast(msg) {
       const el = document.getElementById("labToast");
@@ -7943,40 +7968,50 @@
         _labNaverMap = null;
       }
 
-      if (
-        !_labMapAuthFailed &&
-        typeof lab.lat === "number" &&
-        typeof lab.lng === "number" &&
-        typeof naver !== "undefined" &&
-        naver.maps &&
-        naver.maps.Map
-      ) {
+      const authFailed = _labMapAuthFailed || window._labMapAuthFailed;
+      if (authFailed) {
+        renderLabMapFallback(mapEl, "네이버 지도 인증이 필요합니다. (Web 서비스 URL에 <strong>https://film94.github.io</strong> 등록 확인)");
+      } else if (window._labMapScriptError) {
+        renderLabMapFallback(mapEl, "네이버 지도 스크립트를 불러오지 못했습니다. (네트워크 또는 광고 차단 확인)");
+      } else if (typeof lab.lat !== "number" || typeof lab.lng !== "number") {
+        renderLabMapFallback(mapEl, "상세 좌표가 아직 확인되지 않았습니다.");
+      } else if (typeof naver !== "undefined" && naver.maps && naver.maps.Map) {
         mapEl.innerHTML = "";
-        setTimeout(() => {
-          try {
-            const pos = new naver.maps.LatLng(lab.lat, lab.lng);
-            _labNaverMap = new naver.maps.Map(mapEl, {
-              center: pos,
-              zoom: 16,
-              zoomControl: true,
-              zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT },
-            });
-            new naver.maps.Marker({
-              position: pos,
-              map: _labNaverMap,
-              title: lab.name,
-            });
-          } catch (_) {
-            mapEl.innerHTML = `<div class="lab-map-fallback"><div>지도를 불러오지 못했습니다.</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
-          }
-        }, 60);
-      } else if (_labMapAuthFailed) {
-        renderLabMapFallback(mapEl, "네이버 지도 인증 대기 중입니다. (Web 서비스 URL: <strong>https://film94.github.io</strong>)");
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            if (!_activeLab || _activeLab.id !== lab.id) return;
+            if (_labMapAuthFailed || window._labMapAuthFailed) {
+              renderLabMapFallback(mapEl, "네이버 지도 인증이 필요합니다. (Web 서비스 URL에 <strong>https://film94.github.io</strong> 등록 확인)");
+              return;
+            }
+            try {
+              const pos = new naver.maps.LatLng(lab.lat, lab.lng);
+              _labNaverMap = new naver.maps.Map(mapEl, {
+                center: pos,
+                zoom: 16,
+                zoomControl: true,
+                zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT },
+              });
+              new naver.maps.Marker({
+                position: pos,
+                map: _labNaverMap,
+                title: lab.name,
+              });
+              const refreshMap = () => {
+                if (_labNaverMap && _activeLab && _activeLab.id === lab.id) {
+                  naver.maps.Event.trigger(_labNaverMap, "resize");
+                  _labNaverMap.setCenter(pos);
+                }
+              };
+              requestAnimationFrame(refreshMap);
+              setTimeout(refreshMap, 220);
+            } catch (_) {
+              renderLabMapFallback(mapEl, "지도를 불러오지 못했습니다.");
+            }
+          }, 40);
+        });
       } else {
-        const msg = (typeof lab.lat !== "number" || typeof lab.lng !== "number")
-          ? "상세 좌표가 아직 확인되지 않았습니다."
-          : "네이버 지도를 불러오는 중이거나 인증이 필요합니다.";
-        mapEl.innerHTML = `<div class="lab-map-fallback"><div>${msg}</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
+        renderLabMapFallback(mapEl, "네이버 지도를 불러오지 못했습니다. (스크립트 차단 또는 인증 대기)");
       }
     }
 
