@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>필름 아카이브</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=djlt9k4krg"></script>
   <style>
     :root {
       --bg: #FBFBFD;
@@ -7519,8 +7518,17 @@
   <div id="labToast" class="lab-toast" role="status" aria-live="polite"></div>
 
   <script>
-    let _labLeafletMap = null;
+    let _labNaverMap = null;
+    let _labMapAuthFailed = false;
     let _activeLab = null;
+
+    window.navermap_authFailure = function () {
+      _labMapAuthFailed = true;
+      const mapEl = document.getElementById("labModalMap");
+      if (mapEl && _activeLab) {
+        mapEl.innerHTML = `<div class="lab-map-fallback"><div>네이버 지도 인증 대기 중입니다. (Web 서비스 URL에 <strong>https://2jjunoh-sys.github.io</strong> 등록 필요)</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 바로 확인하세요.</div></div>`;
+      }
+    };
 
     function showLabToast(msg) {
       const el = document.getElementById("labToast");
@@ -7591,28 +7599,53 @@
       backdrop.classList.add("open");
 
       const mapEl = document.getElementById("labModalMap");
-      if (_labLeafletMap) {
-        _labLeafletMap.remove();
-        _labLeafletMap = null;
+      if (_labNaverMap) {
+        try { _labNaverMap.destroy(); } catch (_) {}
+        _labNaverMap = null;
       }
 
-      if (typeof lab.lat === "number" && typeof lab.lng === "number" && typeof L !== "undefined") {
+      if (
+        !_labMapAuthFailed &&
+        typeof lab.lat === "number" &&
+        typeof lab.lng === "number" &&
+        typeof naver !== "undefined" &&
+        naver.maps &&
+        naver.maps.Map
+      ) {
         mapEl.innerHTML = "";
         setTimeout(() => {
-          _labLeafletMap = L.map(mapEl, { zoomControl: true, attributionControl: false }).setView([lab.lat, lab.lng], 16);
-          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(_labLeafletMap);
-          L.marker([lab.lat, lab.lng]).addTo(_labLeafletMap);
+          try {
+            const pos = new naver.maps.LatLng(lab.lat, lab.lng);
+            _labNaverMap = new naver.maps.Map(mapEl, {
+              center: pos,
+              zoom: 16,
+              zoomControl: true,
+              zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT },
+            });
+            new naver.maps.Marker({
+              position: pos,
+              map: _labNaverMap,
+              title: lab.name,
+            });
+          } catch (_) {
+            mapEl.innerHTML = `<div class="lab-map-fallback"><div>지도를 불러오지 못했습니다.</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
+          }
         }, 60);
+      } else if (_labMapAuthFailed) {
+        mapEl.innerHTML = `<div class="lab-map-fallback"><div>네이버 지도 인증 대기 중입니다. (Web 서비스 URL에 <strong>https://2jjunoh-sys.github.io</strong> 등록 필요)</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 바로 확인하세요.</div></div>`;
       } else {
-        mapEl.innerHTML = `<div class="lab-map-fallback"><div>상세 좌표가 아직 확인되지 않았습니다.</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
+        const msg = (typeof lab.lat !== "number" || typeof lab.lng !== "number")
+          ? "상세 좌표가 아직 확인되지 않았습니다."
+          : "네이버 지도를 불러오는 중이거나 인증이 필요합니다.";
+        mapEl.innerHTML = `<div class="lab-map-fallback"><div>${msg}</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
       }
     }
 
     function closeLabMapModal() {
       document.getElementById("labMapModal")?.classList.remove("open");
-      if (_labLeafletMap) {
-        _labLeafletMap.remove();
-        _labLeafletMap = null;
+      if (_labNaverMap) {
+        try { _labNaverMap.destroy(); } catch (_) {}
+        _labNaverMap = null;
       }
       _activeLab = null;
     }
