@@ -3084,6 +3084,174 @@
       }
     }
 
+  
+    /* Mobile-only compact header & TOP 3 polish (PC unchanged) */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px 6px !important;
+        padding: 10px 14px !important;
+      }
+      .brand-group {
+        order: 1 !important;
+        margin-right: auto !important;
+        gap: 6px !important;
+      }
+      .brand-title {
+        font-size: 17px !important;
+      }
+      .brand-date {
+        display: none !important;
+      }
+      .top-controls {
+        display: contents !important;
+      }
+      #auditModalBtn {
+        order: 2 !important;
+        height: 30px !important;
+        padding: 0 10px !important;
+        font-size: 11.5px !important;
+      }
+      #reportModalBtn {
+        order: 3 !important;
+        height: 30px !important;
+        padding: 0 10px !important;
+        font-size: 11.5px !important;
+      }
+      #themeToggle {
+        order: 4 !important;
+        width: 30px !important;
+        height: 30px !important;
+      }
+      .search-wrap {
+        order: 5 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+      }
+      .search-input {
+        height: 36px !important;
+        font-size: 13.5px !important;
+        border-radius: 11px !important;
+      }
+      .nav-tabs {
+        order: 6 !important;
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        padding: 3px !important;
+        border-radius: 11px !important;
+      }
+      .nav-tab-btn {
+        height: 30px !important;
+        font-size: 12.5px !important;
+        text-align: center !important;
+        justify-content: center !important;
+      }
+
+      /* Compact container & hero tile on mobile */
+      .container {
+        padding: 12px 14px 80px !important;
+      }
+      .bento-top {
+        gap: 10px !important;
+        margin-bottom: 12px !important;
+      }
+      #heroTile {
+        padding: 12px 12px 12px !important;
+        border-radius: 18px !important;
+      }
+      #heroTile .section-eyebrow {
+        margin-bottom: 8px !important;
+        font-size: 11.5px !important;
+      }
+      .hero-picks {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+      }
+      .hero-pick {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-rows: auto auto auto !important;
+        align-items: center !important;
+        column-gap: 10px !important;
+        row-gap: 2px !important;
+        min-height: 0 !important;
+        padding: 10px 12px 9px 14px !important;
+        border-radius: 14px !important;
+      }
+      .hero-pick-top {
+        display: contents !important;
+      }
+      .hero-pick-label {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        font-size: 10.5px !important;
+        line-height: 1.2 !important;
+        letter-spacing: 0.02em !important;
+      }
+      .hero-pick .discount-pill-lg {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        justify-self: end !important;
+        font-size: 11px !important;
+        padding: 2px 7px !important;
+        line-height: 1.3 !important;
+      }
+      .hero-pick-name {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        font-size: 14px !important;
+        line-height: 1.28 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .hero-pick .note-tag {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        display: none !important;
+      }
+      .hero-pick-prices {
+        grid-column: 2 !important;
+        grid-row: 2 / span 2 !important;
+        justify-self: end !important;
+        align-self: end !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .hero-pick-prices .orig-price {
+        font-size: 10.5px !important;
+        line-height: 1.15 !important;
+      }
+      .hero-pick-price {
+        font-size: 16px !important;
+        line-height: 1.2 !important;
+      }
+      .hero-pick-foot {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+      }
+      .hero-pick-link {
+        font-size: 11.5px !important;
+        line-height: 1.2 !important;
+        color: var(--text-secondary) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -8168,7 +8336,6 @@
         resetReportModal();
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
-        setTimeout(() => targetInput.focus(), 180);
       }
 
       function closeReportModal() {
