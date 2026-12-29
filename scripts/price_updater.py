@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SAFEGUARD (2026-12-29): film09.com / m.film09.com may carry outdated/expired-film promo prices
+# that differ from live smartstore.naver.com/film09. Always verify steep discounts (>=20%) or expired lots.
 """필름 아카이브 2시간 주기 가격 재파싱 및 상품 내림 감지 업데이터.
 
 규칙:
