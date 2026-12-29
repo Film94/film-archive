@@ -78,13 +78,14 @@
       "notes": "코닥컬러 100 (35mm) 등 전체 취급 필름 참고 스토어. 자동 조회 차단으로 수동 매핑 대상."
     },
     {
-      "name": "수석필름 (Waterstone Film and Camera)",
+      "name": "수석 필름앤 카메라 (Waterstone Film and Camera)",
       "url": "https://smartstore.naver.com/waterstone-film-and-camera",
       "sampleProductUrl": "https://smartstore.naver.com/waterstone-film-and-camera/products/12712544775",
       "scope": "전체 필름 참고 대상",
       "platform": "네이버 스마트스토어",
-      "autoFetchStatus": "blocked",
-      "notes": "코닥컬러 100 (35mm)·영화용 리스풀 등 전체 취급 필름 참고 스토어. 자동 조회 차단으로 수동 매핑 대상."
+      "autoFetchStatus": "apify_scheduled",
+      "notes": "실시간 접속으로 수석 필름앤 카메라(수석 水石) 확인 완료. 35mm 카테고리 기준 Apify 주 2회 자동 갱신 대상.",
+      "categoryUrl": "https://smartstore.naver.com/waterstone-film-and-camera/category/4d551ed2ff8b4d55a7ffce5ac7a20729?cp=1"
     },
     {
       "name": "film_shop 스마트스토어 (중네스틸)",
@@ -194,12 +195,13 @@
       "notes": "세기P&C/세기몰 공식 스마트스토어 · 전체 필름 참고 대상. 자동 조회 차단으로 수동 매핑 대상."
     },
     {
-      "name": "slowlens 스마트스토어",
+      "name": "고래사진관 (slowlens 스마트스토어)",
       "url": "https://smartstore.naver.com/slowlens",
       "scope": "all_films",
       "platform": "네이버 스마트스토어",
-      "autoFetchStatus": "blocked",
-      "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+      "autoFetchStatus": "apify_scheduled",
+      "notes": "공식 Linktree(linktr.ee/goraestudio) '네이버 스마트스토어' 버튼 연결 확인 완료. 필름 카테고리 59개 상품 등록. Apify 주 2회 자동 갱신 대상.",
+      "categoryUrl": "https://smartstore.naver.com/slowlens/category/7c83685fcd974affa0b99f2d6459b99a?cp=1"
     },
     {
       "name": "엘리카메라 스마트스토어 (allycamera)",
@@ -242,6 +244,99 @@
       "platform": "오픈마켓 / 로켓배송",
       "autoFetchStatus": "restricted",
       "notes": "일부 기획전·브랜드샵 페이지는 로그인 없이 열람 가능(코닥 골드 200 35mm 14,000원, 울트라맥스 400 35mm 17,300원). 다만 개별 상품 페이지 자동 수집은 제한될 수 있어 참조용 링크로 관리."
+    }
+  ],
+  "apifySmartStoreBatch": [
+    {
+      "name": "Film09",
+      "url": "https://smartstore.naver.com/film09/category/55c4458178084bc693d952d947cf6975?cp=1"
+    },
+    {
+      "name": "폴카메라",
+      "url": "https://smartstore.naver.com/paulcamera/category/aa36ab380bb04823bc41d56f6733a327?cp=1"
+    },
+    {
+      "name": "수석 필름앤 카메라",
+      "url": "https://smartstore.naver.com/waterstone-film-and-camera/category/4d551ed2ff8b4d55a7ffce5ac7a20729?cp=1"
+    },
+    {
+      "name": "고래사진관",
+      "url": "https://smartstore.naver.com/slowlens/category/7c83685fcd974affa0b99f2d6459b99a?cp=1"
+    },
+    {
+      "name": "엘리카메라",
+      "url": "https://smartstore.naver.com/allycamera"
+    },
+    {
+      "name": "novasis",
+      "url": "https://smartstore.naver.com/novasis"
+    }
+  ],
+  "directOfficialSalesSites": [
+    {
+      "name": "긱포토 (geekfoto)",
+      "url": "https://geekfoto.kr/35mm",
+      "autoFetch": true,
+      "notes": "스마트스토어 없음 · 아임웹 공식몰 직접 가격 비교 포함"
+    },
+    {
+      "name": "엘리카메라 공식몰",
+      "url": "https://www.allycamera.com/films/",
+      "autoFetch": true,
+      "notes": "스마트스토어 병행 · 공식몰 직접 조회 보조"
+    },
+    {
+      "name": "Film09 자사몰",
+      "url": "https://www.film09.com",
+      "autoFetch": true,
+      "notes": "스마트스토어 병행 · 자사몰 직접 조회 보조"
+    },
+    {
+      "name": "the35mm",
+      "url": "https://neverdye.cafe24.com/shop2/",
+      "autoFetch": false,
+      "notes": "해외용 USD 표기 확인 — 원화 스토어 주소 확인 후 전환 권장"
+    }
+  ],
+  "excludedNoOnlineFilmSales": [
+    {
+      "name": "필름로그 (FilmLog)",
+      "url": "https://filmlog.co.kr/shop/shop_list_film.php",
+      "reason": "온라인몰은 현상권·한롤페이퍼·앨범 중심, 롤필름은 오프라인/자판기 위주"
+    },
+    {
+      "name": "망우삼림",
+      "reason": "현상·스캔·인화 전용(카카오톡 채널 접수, 온라인 롤필름 판매몰 없음)"
+    },
+    {
+      "name": "포토마루",
+      "url": "https://fotomaru.com/",
+      "reason": "현상·스캔·인화 주문게시판 중심 현상소(온라인 롤필름 판매몰 없음)"
+    },
+    {
+      "name": "연남필름",
+      "url": "https://ynfilm.co.kr/",
+      "reason": "현상·스캔·인화·증명사진 중심 현상소(온라인 롤필름 판매몰 없음)"
+    },
+    {
+      "name": "일삼오삼육 (13536)",
+      "reason": "충무로 오프라인 현상소(공개 온라인 롤필름 판매몰 미확인)"
+    },
+    {
+      "name": "옥상필름",
+      "reason": "공개 필름 판매처/스마트스토어 미확인"
+    },
+    {
+      "name": "우성상사",
+      "reason": "종로구 오프라인 현상·판매처(공개 온라인 롤필름 판매몰 미확인)"
+    },
+    {
+      "name": "미림사진관",
+      "reason": "광진구 오프라인 현상소(공개 온라인 롤필름 판매몰 미확인)"
+    },
+    {
+      "name": "팔레트사진관",
+      "reason": "광진구 오프라인 현상·인화·촬영(온라인 롤필름 판매몰 없음)"
     }
   ]
 }

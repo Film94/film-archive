@@ -62,7 +62,7 @@ HTTP 404, 삭제된 상품, 가격 파싱 실패가 감지되면 기존 가격�
 ## 스마트스토어 자동 가격 갱신 (Apify 무료 플랜)
 
 - 워크플로우: `.github/workflows/update_prices.yml` (매주 월·목 오전 9시 KST 자동 실행 + 수동 `workflow_dispatch`)
-- 스크립트: `scripts/apify_smartstore_updater.py` (외부 패키지 불필요, `zen-studio/naver-shopping-scraper` 배치 1회 호출)
+- 스크립트: `scripts/apify_smartstore_updater.py` (외부 패키지 불필요, `zen-studio/naver-shopping-scraper` 4개 스토어 배치 1회 호출: Film09 · 폴카메라 · 수석 필름앤 카메라 · 고래사진관, 스토어당 25개)
 - 무료 한도 계산: 월 8~9회 × 최대 100개 상품(목록 전용 `includeDetail: false`, $3.99/1,000개) ≈ **$3.19~$3.59/월** (Apify 무료 **$5/월** 크레딧 및 **25회** 한도 이내)
 - 필수 설정 1회: GitHub 저장소 `Settings → Secrets and variables → Actions`에 무료 **`APIFY_TOKEN`** 등록
 - 안전장치: 토큰 미설정·조회 실패 시 기존 `data/films.json` 및 `index.html`을 덮어쓰지 않고 정상 종료하며, `smartstore.naver.com` 클릭 링크·동일 스토어 할인·최저가 중복 제거 규칙을 자동 유지합니다.
