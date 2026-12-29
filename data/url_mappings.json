@@ -41,7 +41,7 @@
   },
   {
     "film_id": "cs-800t-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20800T",
     "channel": "smartstore_search",
     "last_price": 27500,
@@ -52,7 +52,7 @@
   },
   {
     "film_id": "cs-50d-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%2050D",
     "channel": "smartstore_search",
     "last_price": 28500,
@@ -63,7 +63,7 @@
   },
   {
     "film_id": "cs-50d-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%2050D",
     "channel": "smartstore_search",
     "last_price": 25000,
@@ -74,7 +74,7 @@
   },
   {
     "film_id": "cs-bwxx-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20BWXX",
     "channel": "smartstore_search",
     "last_price": 19500,
@@ -125,7 +125,7 @@
   },
   {
     "film_id": "kodak-trix400-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8A%B8%EB%9D%BC%EC%9D%B4-X%20400",
     "channel": "smartstore_search",
     "last_price": 19300,
@@ -156,7 +156,7 @@
   },
   {
     "film_id": "kodak-ektar100-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%20100",
     "channel": "smartstore_search",
     "last_price": 28500,
@@ -167,7 +167,7 @@
   },
   {
     "film_id": "kodak-e100-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%ED%81%AC%EB%A1%AC%20E100",
     "channel": "smartstore_search",
     "last_price": 41350,
@@ -203,7 +203,7 @@
   },
   {
     "film_id": "foma-400-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20400",
     "channel": "smartstore_search",
     "last_price": 9100,
@@ -214,7 +214,7 @@
   },
   {
     "film_id": "harman-ph1-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%95%98%EB%A7%8C%20%ED%94%BC%EB%8B%89%EC%8A%A4%20200",
     "channel": "smartstore_search",
     "last_price": 15500,
@@ -225,7 +225,7 @@
   },
   {
     "film_id": "harman-ph2-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%95%98%EB%A7%8C%20%ED%94%BC%EB%8B%89%EC%8A%A4%20II%20200",
     "channel": "smartstore_search",
     "last_price": 17900,
@@ -296,7 +296,7 @@
   },
   {
     "film_id": "ilford-delta100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20100",
     "channel": "smartstore_search",
     "last_price": 17440,
@@ -347,7 +347,7 @@
   },
   {
     "film_id": "kent-100-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20100",
     "channel": "smartstore_search",
     "last_price": 10170,
@@ -358,7 +358,7 @@
   },
   {
     "film_id": "kent-100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20100",
     "channel": "smartstore_search",
     "last_price": 9180,
@@ -369,7 +369,7 @@
   },
   {
     "film_id": "kent-400-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20400",
     "channel": "smartstore_search",
     "last_price": 10170,
@@ -380,7 +380,7 @@
   },
   {
     "film_id": "kent-400-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20400",
     "channel": "smartstore_search",
     "last_price": 9180,
@@ -461,7 +461,7 @@
   },
   {
     "film_id": "lomo-cn100-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20100",
     "channel": "smartstore_search",
     "last_price": 20500,
@@ -496,7 +496,7 @@
   },
   {
     "film_id": "kodak-tmax400-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20400",
     "channel": "smartstore_search",
     "last_price": 25800,
@@ -507,7 +507,7 @@
   },
   {
     "film_id": "kent-200-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20200",
     "channel": "smartstore_search",
     "last_price": 10170,
@@ -518,7 +518,7 @@
   },
   {
     "film_id": "foma-100-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20100",
     "channel": "smartstore_search",
     "last_price": 8600,
@@ -529,7 +529,7 @@
   },
   {
     "film_id": "foma-200-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20200",
     "channel": "smartstore_search",
     "last_price": 9100,
@@ -550,7 +550,7 @@
   },
   {
     "film_id": "kodak-v3-200t-35",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20200T",
     "channel": "smartstore_search",
     "last_price": 8000,
@@ -621,7 +621,7 @@
   },
   {
     "film_id": "kodak-ektar100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%20100",
     "channel": "smartstore_search",
     "last_price": 28000,
@@ -632,7 +632,7 @@
   },
   {
     "film_id": "kodak-gold200-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EA%B3%A8%EB%93%9C%20200",
     "channel": "smartstore_search",
     "last_price": 19900,
@@ -643,7 +643,7 @@
   },
   {
     "film_id": "kodak-e100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/products/4967409387",
     "channel": "smartstore_search",
     "last_price": 40000,
@@ -657,7 +657,7 @@
   },
   {
     "film_id": "lomo-cn100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20100",
     "channel": "smartstore_search",
     "last_price": 24900,
@@ -718,7 +718,7 @@
   },
   {
     "film_id": "kodak-trix400-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8A%B8%EB%9D%BC%EC%9D%B4-X%20400",
     "channel": "smartstore_search",
     "last_price": 18600,
@@ -729,7 +729,7 @@
   },
   {
     "film_id": "kodak-tmax100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20100",
     "channel": "smartstore_search",
     "last_price": 12300,
@@ -740,7 +740,7 @@
   },
   {
     "film_id": "kodak-tmax400-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20400",
     "channel": "smartstore_search",
     "last_price": 16500,
@@ -751,7 +751,7 @@
   },
   {
     "film_id": "ilford-hp5-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20HP5%20Plus%20400",
     "channel": "smartstore_search",
     "last_price": 17050,
@@ -762,7 +762,7 @@
   },
   {
     "film_id": "ilford-fp4-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20FP4%20Plus%20125",
     "channel": "smartstore_search",
     "last_price": 19300,
@@ -783,7 +783,7 @@
   },
   {
     "film_id": "ilford-delta3200-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%203200",
     "channel": "smartstore_search",
     "last_price": 17000,
@@ -794,7 +794,7 @@
   },
   {
     "film_id": "ilford-xp2-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20XP2%20Super%20400",
     "channel": "smartstore_search",
     "last_price": 17340,
@@ -815,7 +815,7 @@
   },
   {
     "film_id": "kent-200-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20200",
     "channel": "smartstore_search",
     "last_price": 9180,
@@ -826,7 +826,7 @@
   },
   {
     "film_id": "foma-100-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20100",
     "channel": "smartstore_search",
     "last_price": 8400,
@@ -837,7 +837,7 @@
   },
   {
     "film_id": "foma-200-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20200",
     "channel": "smartstore_search",
     "last_price": 7500,
@@ -848,7 +848,7 @@
   },
   {
     "film_id": "foma-400-120",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20400",
     "channel": "smartstore_search",
     "last_price": 8900,
@@ -859,7 +859,7 @@
   },
   {
     "film_id": "fuji-instax-mini",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EB%AF%B8%EB%8B%88%20%2810%EB%A7%A4%29",
     "channel": "smartstore_search",
     "last_price": 12500,
@@ -870,7 +870,7 @@
   },
   {
     "film_id": "fuji-instax-wide",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EC%99%80%EC%9D%B4%EB%93%9C%20%2810%EB%A7%A4%29",
     "channel": "smartstore_search",
     "last_price": 15000,
@@ -891,7 +891,7 @@
   },
   {
     "film_id": "polaroid-itype-color",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%B4%EB%9D%BC%EB%A1%9C%EC%9D%B4%EB%93%9C%20i-Type%20%EC%BB%AC%EB%9F%AC%20%288%EB%A7%A4%29",
     "channel": "smartstore_search",
     "last_price": 29900,
@@ -902,7 +902,7 @@
   },
   {
     "film_id": "polaroid-600-color",
-    "store": "필름09 스마트스토어",
+    "store": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%B4%EB%9D%BC%EB%A1%9C%EC%9D%B4%EB%93%9C%20600%20%EC%BB%AC%EB%9F%AC%20%288%EB%A7%A4%29",
     "channel": "smartstore_search",
     "last_price": 33900,

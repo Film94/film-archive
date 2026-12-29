@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2026-12-29",
   "activeDirectShops": [
     {
-      "name": "필름공구",
+      "name": "Film09",
       "url": "https://www.film09.com",
       "type": "전문몰",
       "shippingPolicy": "3,000원 (100,000원 이상 무료)",
@@ -44,6 +44,14 @@
       "shippingPolicy": "기본 3,500원 (제주 +3,400원 / 도서산간 +4,400원)",
       "sampleUrl": "https://www.root-camera.com/shop_view/?idx=7984",
       "notes": "국내 자사몰(자동 조회 가능 · 상호 (주) 영앤아날로그 / 루트샵). 전달된 idx=7984는 필름이 아닌 필름카메라 본체(코니카 C35 EF3 *블루 컬러, 295,000원, 품절)이므로 films.json에 미추가."
+    },
+    {
+      "name": "긱포토 (geekfoto)",
+      "url": "https://geekfoto.kr/",
+      "type": "전문몰",
+      "shippingPolicy": "기본 3,000원 (평일 14시 이전 당일 출고 / 제주·도서산간 추가 비용 가능)",
+      "sampleUrl": "https://geekfoto.kr/film/?idx=131",
+      "notes": "아임웹 기반 국내 필름 전문 자사몰(로그인 없이 자동 조회 가능). 코닥 엑타 100(35mm) 27,900원→25,110원(10%↓, 구매 가능) 확인."
     }
   ],
   "manualMappingCandidates": [
@@ -87,7 +95,7 @@
       "notes": "사용자 제공 중네스틸(씨네스틸 400D 계열) 상품 직링크. 자동 조회 차단으로 수동 확인 대상."
     },
     {
-      "name": "필름09 스마트스토어",
+      "name": "Film09",
       "url": "https://smartstore.naver.com/film09",
       "scope": "전체 필름 참고 대상",
       "platform": "네이버 스마트스토어",
@@ -216,6 +224,24 @@
       "platform": "네이버 스마트스토어",
       "autoFetchStatus": "blocked",
       "notes": "전체 필름 참고 대상 스마트스토어. 자동 조회 차단으로 수동 매핑 대상."
+    },
+    {
+      "name": "the35mm",
+      "url": "https://neverdye.cafe24.com/shop2/",
+      "sampleProductUrl": "https://neverdye.cafe24.com/shop2/product/ilford-%EC%9D%BC%ED%8F%AC%EB%93%9C-xp2-super-400-%ED%9D%91%EB%B0%B1-120-%EC%A4%91%ED%98%95%ED%95%84%EB%A6%84/5942/",
+      "scope": "국내 필름 전문몰",
+      "platform": "카페24 자사몰 (해외용 /shop2/ 확인)",
+      "autoFetchStatus": "needs_krw_url",
+      "notes": "상호명 the35mm (대구 중구 동문동). 공개 조회된 /shop2/ 페이지는 USD($14.66 등)로 표기되어 있어 국내 원화 스토어·배송비 정책 확인 후 자동 파싱 전환 권장."
+    },
+    {
+      "name": "쿠팡 (로켓배송·기획전)",
+      "url": "https://pages.coupang.com/m/157316",
+      "sampleProductUrl": "https://shop.coupang.com/A00046847/78607?locale=ko_KR&platform=p",
+      "scope": "코닥 등 로켓배송·공식 입점 상품 참고",
+      "platform": "오픈마켓 / 로켓배송",
+      "autoFetchStatus": "restricted",
+      "notes": "일부 기획전·브랜드샵 페이지는 로그인 없이 열람 가능(코닥 골드 200 35mm 14,000원, 울트라맥스 400 35mm 17,300원). 다만 개별 상품 페이지 자동 수집은 제한될 수 있어 참조용 링크로 관리."
     }
   ]
 }

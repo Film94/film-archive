@@ -22,6 +22,7 @@
       --ok: #1D8A4E;
       --ok-dot: #30D158;
       --heart: #FF3B30;
+      --ilford-accent: #1D1D1F;
       --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.03);
       --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.06);
       --radius: 20px;
@@ -45,6 +46,7 @@
       --ok: #30D158;
       --ok-dot: #30D158;
       --heart: #FF453A;
+      --ilford-accent: #AEAEB2;
       --shadow-card: none;
       --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.5);
     }
@@ -2243,7 +2245,7 @@
     html, body, *, button, input, select, textarea, table, th, td, code, pre {
       font-family: var(--font-sans) !important;
     }
-    .tabular, .brand-date, .list-spec, .card-spec, .card-target-pill, .discount-pill, .orig-price, .unit-price, .list-price, .card-price {
+    .tabular, .brand-date, .list-spec, .card-spec, .card-target-pill, .discount-pill, .orig-price, .list-price, .card-price {
       font-family: var(--font-sans) !important;
       font-variant-numeric: tabular-nums;
     }
@@ -2253,7 +2255,179 @@
       padding: 3px 8px;
       letter-spacing: -0.01em;
     }
-</style>
+
+    /* === FINAL 6 UPGRADES: RED DISCOUNT, TOP 3 HERO, 3PX BRAND STRIP, CLEAN DIET === */
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      background: #FF3B30;
+      color: #FFFFFF;
+      white-space: nowrap;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .discount-pill-lg {
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .orig-price {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+      width: fit-content;
+    }
+
+    .hero-picks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+    }
+
+    @media (max-width: 980px) {
+      .hero-picks {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-picks {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    .hero-pick {
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .hero-pick::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent, var(--border-strong));
+    }
+
+    .hero-pick-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-pick-name {
+      font-size: 15.5px;
+      font-weight: 680;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.3;
+      white-space: normal;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .hero-pick-prices {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .hero-pick-price {
+      font-size: 26px;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-top: 0;
+    }
+
+    .hero-pick-foot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .film-card {
+      overflow: hidden;
+    }
+
+    .film-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent, transparent);
+    }
+
+    .card-price-stack {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-price-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-orig-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 17px;
+    }
+
+    .film-table tbody tr td:first-child {
+      border-left: 3px solid var(--brand-accent, transparent);
+    }
+
+  </style>
 </head>
 <body>
       <header class="topbar">
@@ -2285,7 +2459,7 @@
     <!-- FILMS TAB -->
     <div id="filmsSection">
       <!-- Bento Top Area -->
-      <section class="bento-top" aria-label="오늘의 최저가 및 요약">
+      <section class="bento-top" aria-label="오늘의 최대 할인 TOP 3 및 요약">
         <div class="tile hero-tile" id="heroTile"></div>
         <div class="tile summary-tile" id="summaryTile"></div>
       </section>
@@ -2300,7 +2474,6 @@
           <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
             <option value="discount-desc" selected>할인율 순</option>
             <option value="price-asc">낮은 가격 순</option>
-            <option value="unit-asc">1컷당 단가 순</option>
             <option value="price-desc">높은 가격 순</option>
             <option value="iso-asc">ISO 낮은순</option>
             <option value="name-asc">이름 순</option>
@@ -2484,7 +2657,7 @@
         <div class="audit-shop-item"><span><strong>novasis</strong> · 전체 필름 참고</span><a href="https://smartstore.naver.com/novasis" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
         <div class="audit-shop-item"><span><strong>폴카메라</strong> · 전체 필름 참고</span><a href="https://smartstore.naver.com/paulcamera" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
         <div class="audit-shop-item"><span><strong>수석필름</strong> · 전체 필름 참고</span><a href="https://smartstore.naver.com/waterstone-film-and-camera" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
-        <div class="audit-shop-item"><span><strong>필름09</strong> · 필름공구 공식 스마트스토어</span><a href="https://smartstore.naver.com/film09" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
+        <div class="audit-shop-item"><span><strong>Film09</strong> · 필름공구 공식 스마트스토어</span><a href="https://smartstore.naver.com/film09" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
         <div class="audit-shop-item"><span><strong>film_shop</strong> · 중네스틸 개별 상품</span><a href="https://smartstore.naver.com/film_shop/products/7966963521" target="_blank" rel="noopener noreferrer">상품 ↗</a></div>
         <div class="audit-shop-item"><span><strong>pof</strong> · 전체 필름 참고</span><a href="https://smartstore.naver.com/pof" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
         <div class="audit-shop-item"><span><strong>glories</strong> · 전체 필름 참고</span><a href="https://smartstore.naver.com/glories" target="_blank" rel="noopener noreferrer">스토어 ↗</a></div>
@@ -2523,8 +2696,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "3롤팩 개당 29,047원",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=1144",
-    "desc": "채도 높은 올라운더, 그늘·약광에서 유리"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20400%2035mm",
+    "desc": "채도 높은 올라운더, 그늘·약광에서 유리",
+    "officialUrl": "https://www.allycamera.com/films/?idx=1144"
   },
   {
     "id": "cs-400d-35",
@@ -2542,8 +2716,9 @@
     "statusLabel": "품절/미확인",
     "priceNote": "정가 29,000원 · SOLDOUT",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2204",
-    "desc": "따뜻한 피부톤과 주광 밸런스"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20400D%2035mm",
+    "desc": "따뜻한 피부톤과 주광 밸런스",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2204"
   },
   {
     "id": "cs-400d-120",
@@ -2560,8 +2735,8 @@
     "inStock": false,
     "statusLabel": "품절/미확인",
     "priceNote": "국내 재고 미확인",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20400D%20120",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20400D%20120mm",
     "desc": "중형 영화용 기반 컬러 네거티브"
   },
   {
@@ -2580,10 +2755,11 @@
     "statusLabel": "구매 가능",
     "priceNote": "림젯 제거(C-41) · DX코드 없음",
     "seller": "루트카메라",
-    "url": "https://www.root-camera.com/819/?idx=8458",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20800T%2035mm",
     "desc": "야간 텅스텐·붉은 할레이션 연출",
     "shipping": 3500,
-    "shippingNote": "제주 +3,400원 / 도서산간 +4,400원"
+    "shippingNote": "제주 +3,400원 / 도서산간 +4,400원",
+    "officialUrl": "https://www.root-camera.com/819/?idx=8458"
   },
   {
     "id": "cs-800t-120",
@@ -2600,7 +2776,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.09",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20800T",
     "desc": "중형 야간·네온 촬영 특화",
     "shipping": 3000,
@@ -2623,7 +2799,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%2050D",
     "desc": "고선명 미세입자 주광 컬러",
     "shipping": 3000,
@@ -2646,7 +2822,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%2050D",
     "desc": "중형 고해상도 주광 컬러",
     "shipping": 3000,
@@ -2669,7 +2845,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2026.08",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%94%A8%EB%84%A4%EC%8A%A4%ED%8B%B8%20BWXX",
     "desc": "클래식 영화 흑백 톤 중형 필름",
     "shipping": 3000,
@@ -2693,8 +2869,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2253",
-    "desc": "따뜻한 황금빛 입문 컬러"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%BD%94%EB%8B%A5%20%EA%B3%A8%EB%93%9C%20200%2035mm",
+    "desc": "따뜻한 황금빛 입문 컬러",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2253"
   },
   {
     "id": "kodak-cp200-35",
@@ -2712,8 +2889,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2252",
-    "desc": "부드러운 빈티지 노란 톤"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%BD%94%EB%8B%A5%20%EC%BB%AC%EB%9F%AC%ED%94%8C%EB%9F%AC%EC%8A%A4%20200%2035mm",
+    "desc": "부드러운 빈티지 노란 톤",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2252"
   },
   {
     "id": "kodak-um400-35",
@@ -2731,8 +2909,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2254",
-    "desc": "선명한 채도의 일상 스냅용"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%BD%94%EB%8B%A5%20%EC%9A%B8%ED%8A%B8%EB%9D%BC%EB%A7%A5%EC%8A%A4%20400%2035mm",
+    "desc": "선명한 채도의 일상 스냅용",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2254"
   },
   {
     "id": "kodak-p400-35",
@@ -2750,11 +2929,12 @@
     "statusLabel": "구매 가능",
     "priceNote": "대한코포레이션(주) · 정가 대비 12% 할인",
     "seller": "29CM",
-    "url": "https://www.29cm.co.kr/products/457849",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20400%2035mm",
     "desc": "자연스러운 인물 피부톤 표준",
     "originalPrice": 39000,
     "shipping": 3000,
-    "shippingNote": "150,000원 이상 무료"
+    "shippingNote": "150,000원 이상 무료",
+    "officialUrl": "https://www.29cm.co.kr/products/457849"
   },
   {
     "id": "kodak-trix400-35",
@@ -2771,7 +2951,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.03 (36컷)",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8A%B8%EB%9D%BC%EC%9D%B4-X%20400",
     "desc": "묵직한 콘트라스트 클래식 흑백",
     "shipping": 3000,
@@ -2795,8 +2975,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "월드포토",
-    "url": "https://m.e-worldphoto.co.kr/goods/view?no=124016304",
-    "desc": "저조도 고감도 인물 촬영용"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20800%2035mm",
+    "desc": "저조도 고감도 인물 촬영용",
+    "officialUrl": "https://e-worldphoto.co.kr/goods/view?no=124016304"
   },
   {
     "id": "kodak-v3-500t-35",
@@ -2813,8 +2994,8 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "재가공 · 컷수 판매처별 상이",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20500T%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20500T%2035mm",
     "desc": "야간 텅스텐 재가공 영화 필름"
   },
   {
@@ -2828,15 +3009,15 @@
     "type": "컬러",
     "typeLabel": "컬러",
     "format": "35mm",
-    "price": 28500,
-    "inStock": false,
-    "statusLabel": "품절",
-    "priceNote": "품절 · 유통기한 2026.10 할인",
-    "seller": "필름09 스마트스토어",
-    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%20100",
+    "price": 25110,
+    "inStock": true,
+    "statusLabel": "구매 가능",
+    "priceNote": "긱포토 확인 · 정가 27,900원 → 25,110원 (10% 할인)",
+    "seller": "긱포토",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%20100%2035mm",
     "desc": "고채도·극미세입자 풍경 특화",
-    "originalPrice": 31000,
-    "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186790213",
+    "originalPrice": 27900,
+    "officialUrl": "https://geekfoto.kr/film/?idx=131",
     "linkType": "smartstore_search",
     "shipping": 3000,
     "shippingNote": "100,000원 이상 무료"
@@ -2856,7 +3037,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "2028.03 유통기한 · 국내 정식 판매",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%ED%81%AC%EB%A1%AC%20E100",
     "desc": "맑고 투명한 발색 포지티브 필름",
     "shipping": 3000,
@@ -2903,8 +3084,8 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "재가공 · 컷수 판매처별 상이",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20250D%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20250D%2035mm",
     "desc": "주광 재가공 영화 필름"
   },
   {
@@ -2922,7 +3103,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2029.01 · DX코드 없음",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20400",
     "desc": "입문 가성비 클래식 입자 흑백",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186797774",
@@ -2945,7 +3126,7 @@
     "inStock": false,
     "statusLabel": "품절",
     "priceNote": "정가 17,900원 · 현재 구매불가",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%95%98%EB%A7%8C%20%ED%94%BC%EB%8B%89%EC%8A%A4%20200",
     "desc": "실험적이고 강렬한 색감·대비",
     "originalPrice": 17900,
@@ -2969,7 +3150,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.06",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%95%98%EB%A7%8C%20%ED%94%BC%EB%8B%89%EC%8A%A4%20II%20200",
     "desc": "개선된 관용도와 색감 밸런스",
     "shipping": 3000,
@@ -2993,8 +3174,9 @@
     "statusLabel": "품절/미확인",
     "priceNote": "정가 19,800원 · 재고 없음",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/%ED%95%98%EB%A7%8C%ED%85%8C%ED%81%AC%EB%86%80%EB%A1%9C%EC%A7%80-harman-technology-harman-red-12536/51186/",
-    "desc": "레드스케일 특수 효과 컬러"
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%95%98%EB%A7%8C%20%EB%A0%88%EB%93%9C%20125%2035mm",
+    "desc": "레드스케일 특수 효과 컬러",
+    "officialUrl": "https://xcopter.com/product/%ED%95%98%EB%A7%8C%ED%85%8C%ED%81%AC%EB%86%80%EB%A1%9C%EC%A7%80-harman-technology-harman-red-12536/51186/"
   },
   {
     "id": "ilford-hp5-35",
@@ -3012,8 +3194,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "관용도 넓은 표준 흑백 필름"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20HP5%20Plus%20400%2035mm",
+    "desc": "관용도 넓은 표준 흑백 필름",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "ilford-fp4-35",
@@ -3030,8 +3213,8 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "36컷 1롤 기준",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%9D%BC%ED%8F%AC%EB%93%9C%20FP4%20Plus%20125%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20FP4%20Plus%20125%2035mm",
     "desc": "세밀한 계조의 중감도 흑백"
   },
   {
@@ -3050,8 +3233,9 @@
     "statusLabel": "품절/미확인",
     "priceNote": "정가 19,000원 · 재고 없음",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/detail.html?product_no=51212&cate_no=13032&display_group=1&utm_source=xcopter_detail&utm_medium=auto_related&utm_campaign=p15509",
-    "desc": "청록 민감 특수 오르소 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EC%98%A4%EB%A5%B4%EC%86%8C%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2080%2035mm",
+    "desc": "청록 민감 특수 오르소 흑백",
+    "officialUrl": "https://xcopter.com/product/detail.html?product_no=51212&cate_no=13032"
   },
   {
     "id": "ilford-ortho80-120",
@@ -3069,8 +3253,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "중형 고해상도 오르소 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EC%98%A4%EB%A5%B4%EC%86%8C%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2080%20120mm",
+    "desc": "중형 고해상도 오르소 흑백",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "ilford-delta100-35",
@@ -3088,8 +3273,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "코어쉘 극미립자 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20100%2035mm",
+    "desc": "코어쉘 극미립자 흑백",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "ilford-delta100-120",
@@ -3106,7 +3292,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.11 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20100",
     "desc": "중형 선예도 우수 미립자",
     "originalPrice": 17800,
@@ -3131,8 +3317,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "매끈한 고감도 입자 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20400%2035mm",
+    "desc": "매끈한 고감도 입자 흑백",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "ilford-delta3200-35",
@@ -3150,8 +3337,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "야간·실내 초고감도 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%203200%2035mm",
+    "desc": "야간·실내 초고감도 흑백",
+    "officialUrl": "https://xcopter.com/product/detail.html?product_no=51244"
   },
   {
     "id": "ilford-panf50-35",
@@ -3169,8 +3357,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "저감도 극고선예 정물·풍경"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%ED%8C%90%20F%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2050%2035mm",
+    "desc": "저감도 극고선예 정물·풍경",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "ilford-xp2-35",
@@ -3188,8 +3377,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엑스캅터",
-    "url": "https://xcopter.com/product/list.html?cate_no=13032",
-    "desc": "컬러(C-41) 현상 가능 흑백"
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20XP2%20%EC%8A%88%ED%8D%BC%20400%2035mm",
+    "desc": "컬러(C-41) 현상 가능 흑백",
+    "officialUrl": "https://xcopter.com/product/list.html?cate_no=13032"
   },
   {
     "id": "kent-100-35",
@@ -3206,7 +3396,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "임박할인 9,000원 (36컷)",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20100",
     "desc": "주광 가성비 흑백 입문",
     "shipping": 3000,
@@ -3229,7 +3419,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20100",
     "desc": "중형 가성비 주광 흑백",
     "shipping": 3000,
@@ -3252,7 +3442,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2030.04",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20400",
     "desc": "연습용 표준 가성비 흑백",
     "originalPrice": 11300,
@@ -3276,7 +3466,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.11",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20400",
     "desc": "중형 스냅 가성비 흑백",
     "shipping": 3000,
@@ -3300,8 +3490,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2266",
-    "desc": "일상 스냅·무난한 녹색 톤"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20200%2035mm",
+    "desc": "일상 스냅·무난한 녹색 톤",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2266"
   },
   {
     "id": "fuji-xtra400-35",
@@ -3318,8 +3509,8 @@
     "inStock": false,
     "statusLabel": "단종/품절",
     "priceNote": "대체품 Fujifilm 400",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%EC%8A%88%ED%8D%BC%EB%A6%AC%EC%95%84%20%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%20400%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%EC%8A%88%ED%8D%BC%EB%A6%AC%EC%95%84%20%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%20400%2035mm",
     "desc": "글로벌 단종으로 Fujifilm 400으로 대체"
   },
   {
@@ -3337,8 +3528,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EC%BD%94%EB%8B%A4%EC%BB%AC%EB%9F%AC%20200%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%EC%BB%AC%EB%9F%AC%20200%2035mm",
     "desc": "균형 잡힌 주광 컬러 네거티브"
   },
   {
@@ -3390,8 +3581,9 @@
     "statusLabel": "품절/미확인",
     "priceNote": "정가 21,000원 · SOLDOUT",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/films/?idx=2478",
-    "desc": "인물 피부톤 표현이 안정적인 저감도 컬러"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%BD%94%EB%8B%A5%20%ED%94%84%EB%A1%9C%EC%9D%B4%EB%AF%B8%EC%A7%80%20100%2035mm",
+    "desc": "인물 피부톤 표현이 안정적인 저감도 컬러",
+    "officialUrl": "https://www.allycamera.com/films/?idx=2478"
   },
   {
     "id": "fuji-c200-35",
@@ -3409,8 +3601,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원 (36컷)",
     "seller": "월드포토",
-    "url": "https://e-worldphoto.co.kr/goods/view?no=124016668",
-    "desc": "일상 주광용 35mm 컬러 필름"
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%20C200%2035mm",
+    "desc": "일상 주광용 35mm 컬러 필름",
+    "officialUrl": "https://e-worldphoto.co.kr/goods/view?no=124016668"
   },
   {
     "id": "fuji-400-35",
@@ -3427,8 +3620,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20400%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20400%2035mm",
     "desc": "실내·야외 겸용 고감도 컬러"
   },
   {
@@ -3446,7 +3639,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "2026.02 유통기한 · 자사몰(film09) 확인 · 낱개 종이포장 없음",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20100",
     "desc": "선명한 색감의 저감도 컬러",
     "officialUrl": "https://film09.com/goods/goods_view.php?goodsNo=186787510",
@@ -3470,8 +3663,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20800%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20800%2035mm",
     "desc": "저조도 촬영에 강한 고감도 컬러"
   },
   {
@@ -3489,8 +3682,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20100%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20100%2035mm",
     "desc": "극미립자 고해상도 흑백"
   },
   {
@@ -3508,7 +3701,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20400",
     "desc": "세밀한 계조의 T-그레인 흑백",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186799662",
@@ -3531,7 +3724,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2030.04 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20200",
     "desc": "균형 잡힌 콘트라스트의 중감도 흑백",
     "originalPrice": 11300,
@@ -3555,7 +3748,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.03 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20100",
     "desc": "가성비 좋은 클래식 입자 저감도 흑백",
     "shipping": 3000,
@@ -3578,7 +3771,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2029.01 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20200",
     "desc": "부드러운 중간 계조의 흑백 필름",
     "shipping": 3000,
@@ -3601,8 +3794,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%2050D%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%2050D%2035mm",
     "desc": "주광 미세입자 재가공 영화 필름"
   },
   {
@@ -3620,7 +3813,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "감은필름 · ECN-2 · DX코드 없음 · 최대 4개 구매제한 · 2024.Ver",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EB%B9%84%EC%A0%843%20200T",
     "desc": "실내 텅스텐 재가공 영화 필름",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186793211",
@@ -3643,8 +3836,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EC%97%90%EC%96%B4%EB%A1%9C%EC%BB%AC%EB%9F%AC%20IV%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%90%EC%96%B4%EB%A1%9C%EC%BB%AC%EB%9F%AC%20IV%2035mm",
     "desc": "항공 사진 기반 재가공 컬러 필름"
   },
   {
@@ -3662,8 +3855,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%ED%81%AC%EB%A1%AC%20100D%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%ED%81%AC%EB%A1%AC%20100D%2035mm",
     "desc": "재가공 포지티브 영화 필름"
   },
   {
@@ -3681,8 +3874,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%20%EB%8D%94%EB%B8%94%EC%97%91%EC%8A%A4%205222%2035mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%20%EB%8D%94%EB%B8%94%EC%97%91%EC%8A%A4%205222%2035mm",
     "desc": "고전 영화 질감의 흑백 시네 필름"
   },
   {
@@ -3700,8 +3893,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20160%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20160%20120mm",
     "desc": "중형 인물용 저감도 컬러 네거티브"
   },
   {
@@ -3720,8 +3913,9 @@
     "statusLabel": "구매 가능",
     "priceNote": "배송비 별도 3,000원",
     "seller": "엘리카메라",
-    "url": "https://www.allycamera.com/139/?idx=2483",
-    "desc": "부드러운 색감의 중형 표준 인물 필름"
+    "url": "https://smartstore.naver.com/allycamera/search?q=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20400%20120mm",
+    "desc": "부드러운 색감의 중형 표준 인물 필름",
+    "officialUrl": "https://www.allycamera.com/139/?idx=2483"
   },
   {
     "id": "kodak-p800-120",
@@ -3738,8 +3932,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20800%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8F%AC%ED%8A%B8%EB%9D%BC%20800%20120mm",
     "desc": "저조도 중형 고감도 인물 필름"
   },
   {
@@ -3757,7 +3951,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.05",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EC%97%91%ED%83%80%20100",
     "desc": "풍경·건축용 고채도 중형 컬러",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186790849",
@@ -3780,7 +3974,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%EA%B3%A8%EB%93%9C%20200",
     "desc": "따뜻한 톤의 중형 입문 컬러",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186799488",
@@ -3803,7 +3997,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "2027.02 유통기한 · 자사몰(film09) 확인 (2026.09 할인 36,000원 별도)",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/products/4967409387",
     "desc": "투명한 발색의 중형 포지티브 필름",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186798820",
@@ -3826,7 +4020,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.10",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20100",
     "desc": "선명한 중형 저감도 컬러",
     "originalPrice": 25800,
@@ -3850,8 +4044,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20400%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20400%20120mm",
     "desc": "일상용 중형 올라운드 컬러"
   },
   {
@@ -3869,8 +4063,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20800%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EB%A1%9C%EB%AA%A8%EA%B7%B8%EB%9E%98%ED%94%BC%20%EC%BB%AC%EB%9F%AC%EB%84%A4%EA%B1%B0%ED%8B%B0%EB%B8%8C%20800%20120mm",
     "desc": "야간·실내 중형 고감도 컬러"
   },
   {
@@ -3888,8 +4082,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EB%9F%AD%ED%82%A4%20%EC%BB%AC%EB%9F%AC%20200%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EB%9F%AD%ED%82%A4%20%EC%BB%AC%EB%9F%AC%20200%20120mm",
     "desc": "가성비 중형 컬러 네거티브"
   },
   {
@@ -3907,8 +4101,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%95%84%20100F%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%ED%94%84%EB%A1%9C%EB%B9%84%EC%95%84%20100F%20120mm",
     "desc": "자연스러운 계조의 중형 슬라이드"
   },
   {
@@ -3926,8 +4120,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%EB%B2%A8%EB%B9%84%EC%95%84%2050%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%ED%95%84%EB%A6%84%20%EB%B2%A8%EB%B9%84%EC%95%84%2050%20120mm",
     "desc": "강렬한 풍경용 중형 슬라이드"
   },
   {
@@ -3945,7 +4139,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.03 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8A%B8%EB%9D%BC%EC%9D%B4-X%20400",
     "desc": "클래식 콘트라스트 중형 흑백",
     "shipping": 3000,
@@ -3968,7 +4162,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2022.12(상세 2022.04) 경과 할인 · 낱개 종이포장 없음",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20100",
     "desc": "고선명 미세입자 중형 흑백",
     "originalPrice": 19000,
@@ -3992,7 +4186,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2024.07 경과 할인 · 낱개 종이포장 없음",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BD%94%EB%8B%A5%20%ED%8B%B0%EB%A7%A5%EC%8A%A4%20400",
     "desc": "관용도 넓은 중형 T-그레인 흑백",
     "originalPrice": 22800,
@@ -4016,7 +4210,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.06",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20HP5%20Plus%20400",
     "desc": "다목적 표준 중형 흑백",
     "originalPrice": 17400,
@@ -4040,7 +4234,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.07",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20FP4%20Plus%20125",
     "desc": "풍부한 중간 계조 중형 흑백",
     "originalPrice": 19700,
@@ -4064,8 +4258,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20400%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%20400%20120mm",
     "desc": "매끄러운 고감도 중형 흑백"
   },
   {
@@ -4083,7 +4277,7 @@
     "inStock": false,
     "statusLabel": "품절",
     "priceNote": "품절 · 유통기한 2025.05 할인",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%EB%8D%B8%ED%83%80%203200",
     "desc": "저조도 초고감도 중형 흑백",
     "originalPrice": 18500,
@@ -4107,7 +4301,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.04",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20XP2%20Super%20400",
     "desc": "C-41 컬러 현상 가능한 중형 흑백",
     "originalPrice": 17700,
@@ -4131,8 +4325,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%ED%8C%AC%20F%20Plus%2050%20120mm",
+    "seller": "Film09",
+    "url": "https://smartstore.naver.com/film09/search?q=%EC%9D%BC%ED%8F%AC%EB%93%9C%20%ED%8C%AC%20F%20Plus%2050%20120mm",
     "desc": "극미립자 저감도 중형 흑백"
   },
   {
@@ -4150,7 +4344,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2027.07 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%EC%BC%84%ED%8A%B8%EB%AF%B8%EC%96%B4%20200",
     "desc": "가성비 중감도 중형 흑백",
     "shipping": 3000,
@@ -4173,7 +4367,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.02 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20100",
     "desc": "입문 가성비 중형 저감도 흑백",
     "shipping": 3000,
@@ -4196,7 +4390,7 @@
     "inStock": false,
     "statusLabel": "품절",
     "priceNote": "품절 · 유통기한 2025.04 할인",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20200",
     "desc": "부드러운 계조의 중형 흑백",
     "originalPrice": 8900,
@@ -4220,7 +4414,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "유통기한 2028.01",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%AC%EB%A7%88%ED%8C%AC%20400",
     "desc": "실내·야외 겸용 중형 흑백",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186789962",
@@ -4243,7 +4437,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "1팩 10장 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EB%AF%B8%EB%8B%88%20%2810%EB%A7%A4%29",
     "desc": "카드 크기 즉석필름",
     "shipping": 3000,
@@ -4266,7 +4460,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "10장/1팩 · 유통기한 2028.02",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EC%99%80%EC%9D%B4%EB%93%9C%20%2810%EB%A7%A4%29",
     "desc": "넓은 화면의 즉석필름",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186785478",
@@ -4289,8 +4483,8 @@
     "inStock": false,
     "statusLabel": "미확인",
     "priceNote": "국내 판매가 직접 확인 필요",
-    "seller": "네이버 쇼핑 검색",
-    "url": "https://search.shopping.naver.com/search/all?query=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EC%8A%A4%ED%80%98%EC%96%B4%20%2810%EB%A7%A4%29%20%EC%A6%89%EC%84%9D",
+    "seller": "instax-shop",
+    "url": "https://smartstore.naver.com/instax-shop/search?q=%ED%9B%84%EC%A7%80%20%EC%9D%B8%EC%8A%A4%ED%83%81%EC%8A%A4%20%EC%8A%A4%ED%80%98%EC%96%B4%20%2810%EB%A7%A4%29",
     "desc": "정사각 포맷 즉석필름"
   },
   {
@@ -4308,7 +4502,7 @@
     "inStock": true,
     "statusLabel": "구매 가능",
     "priceNote": "1팩 8장 · 배송비 별도 3,000원",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%B4%EB%9D%BC%EB%A1%9C%EC%9D%B4%EB%93%9C%20i-Type%20%EC%BB%AC%EB%9F%AC%20%288%EB%A7%A4%29",
     "desc": "신형 폴라로이드 전용 배터리 미내장 필름",
     "shipping": 3000,
@@ -4331,7 +4525,7 @@
     "inStock": false,
     "statusLabel": "품절",
     "priceNote": "품절",
-    "seller": "필름09 스마트스토어",
+    "seller": "Film09",
     "url": "https://smartstore.naver.com/film09/search?q=%ED%8F%B4%EB%9D%BC%EB%A1%9C%EC%9D%B4%EB%93%9C%20600%20%EC%BB%AC%EB%9F%AC%20%288%EB%A7%A4%29",
     "desc": "클래식 600 카메라용 배터리 내장 필름",
     "officialUrl": "https://m.film09.com/goods/goods_view.php?goodsNo=186798754",
@@ -4831,7 +5025,7 @@
       brand: "전체",
       type: "전체",
       format: "전체",
-      onlyInStock: false,
+      showUnavailable: false,
       onlyFav: false,
       includeShipping: Boolean(safeLoad(STORAGE_KEYS.shipping, false)),
       sort: "discount-desc",
@@ -4885,10 +5079,34 @@
       return base;
     }
 
-    function getUnitPrice(f) {
-      const p = getEffectivePrice(f);
-      if (p === null) return null;
-      return Math.round(p / getShotCount(f));
+    const BRAND_ACCENT_MAP = {
+      "코닥": "#F5B700",
+      "후지필름": "#2D9A5E",
+      "일포드": "var(--ilford-accent)",
+      "씨네스틸": "#D93829",
+      "로모그래피": "#7A5AF8",
+      "포마": "#6E7B8B",
+      "켄트미어": "#4B5563",
+      "하만": "#E85D04",
+      "폴라로이드": "#0A84FF",
+      "럭키": "#C99700"
+    };
+
+    function getBrandAccent(f) {
+      const name = String(f.name || "");
+      const key = String(f.brandShort || "");
+      if (name.includes("일포드") || key === "일포드") return BRAND_ACCENT_MAP["일포드"];
+      if (name.includes("켄트미어") || key === "켄트미어") return BRAND_ACCENT_MAP["켄트미어"];
+      if (name.includes("하만") || key === "하만") return BRAND_ACCENT_MAP["하만"];
+      if (BRAND_ACCENT_MAP[key]) return BRAND_ACCENT_MAP[key];
+      const mapped = BRAND_SHORT_MAP[f.brand];
+      if (mapped && BRAND_ACCENT_MAP[mapped]) return BRAND_ACCENT_MAP[mapped];
+      return "#86868B";
+    }
+
+    function hasScanIncluded(f) {
+      const txt = `${f.priceNote || ""} ${f.productTitle || ""} ${f.name || ""}`;
+      return txt.includes("현상스캔 포함");
     }
 
     function formatPrice(price) {
@@ -4897,21 +5115,12 @@
     }
 
     function renderPriceMetaHtml(f) {
-      if (!isAvailable(f)) return "";
-      const unit = getUnitPrice(f);
-      const unitHtml = unit !== null ? `<span class="unit-price tabular">약 ${unit.toLocaleString("ko-KR")}원/컷</span>` : "";
-      let shipHtml = "";
-      if (state.includeShipping) {
-        if (hasVerifiedShipping(f)) {
-          const s = Number(f.shipping);
-          shipHtml = s === 0
-            ? `<span class="ship-note">· 무료배송</span>`
-            : `<span class="ship-note tabular">· 배송비 +${s.toLocaleString("ko-KR")}원</span>`;
-        } else {
-          shipHtml = `<span class="ship-note">· 배송비 별도 확인</span>`;
-        }
-      }
-      return `${unitHtml}${shipHtml}`;
+      if (!isAvailable(f) || !state.includeShipping) return "";
+      if (!hasVerifiedShipping(f)) return "";
+      const s = Number(f.shipping);
+      return s === 0
+        ? `<span class="ship-note">무료배송</span>`
+        : `<span class="ship-note tabular">배송비 +${s.toLocaleString("ko-KR")}원</span>`;
     }
 
     function isAvailable(f) {
@@ -4986,59 +5195,40 @@
     function renderHero() {
       const all = getAllFilms();
       const avail = all.filter(isAvailable);
-      const color35 = avail.filter(f => f.type === "컬러" && f.format === "35mm").sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b))[0];
-      const bw35 = avail.filter(f => f.type === "흑백" && f.format === "35mm").sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b))[0];
-      const roll120 = avail.filter(f => f.format === "120mm").sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b))[0];
+      const top3 = avail
+        .map(f => ({ film: f, pct: getDiscountPct(f) }))
+        .filter(x => x.pct !== null && x.pct > 0)
+        .sort((a, b) => b.pct - a.pct || (getEffectivePrice(a.film) ?? Infinity) - (getEffectivePrice(b.film) ?? Infinity))
+        .slice(0, 3);
 
-      const picks = [
-        { label: "컬러 35mm 1위", film: color35 },
-        { label: "흑백 35mm 1위", film: bw35 }
-      ].filter(p => p.film);
-
-      const picksHtml = picks.map(({ label, film }) => {
+      const picksHtml = top3.map(({ film, pct }, idx) => {
         const ep = getEffectivePrice(film);
-        const unit = getUnitPrice(film);
+        const accent = getBrandAccent(film);
+        const scanTag = hasScanIncluded(film) ? `<span class="note-tag">현상스캔 포함</span>` : "";
         return `
-          <div class="hero-pick">
-            <div class="hero-pick-info">
-              <span class="hero-pick-label">${label}</span>
-              <span class="hero-pick-name">${escapeHtml(film.name)}</span>
+          <div class="hero-pick" style="--brand-accent:${accent};">
+            <div class="hero-pick-top">
+              <span class="hero-pick-label tabular">TOP ${idx + 1}</span>
+              <span class="discount-pill discount-pill-lg tabular">${pct}%↓</span>
+            </div>
+            <div class="hero-pick-name">${escapeHtml(film.name)}</div>
+            ${scanTag}
+            <div class="hero-pick-prices">
+              <span class="orig-price tabular">${formatPrice(film.originalPrice)}</span>
               <span class="hero-pick-price tabular">${formatPrice(ep)}</span>
-              <span class="unit-price tabular" style="margin-bottom:4px;">약 ${unit.toLocaleString("ko-KR")}원/컷</span>
-              <a class="hero-pick-link" href="${escapeHtml(film.url)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(film.seller)} <span aria-hidden="true">↗</span>
+            </div>
+            <div class="hero-pick-foot">
+              <a class="hero-pick-link" href="${escapeHtml(film.url || "#")}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(film.seller || "판매처")} <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <div class="hero-pick-art">${renderCanisterSVG(film, "hero")}</div>
           </div>
         `;
       }).join("");
 
-      const bestDiscount = avail
-        .map(f => ({ film: f, pct: getDiscountPct(f) }))
-        .filter(x => x.pct !== null && x.pct > 0)
-        .sort((a, b) => b.pct - a.pct || (getEffectivePrice(a.film) ?? Infinity) - (getEffectivePrice(b.film) ?? Infinity))[0];
-
-      const discSubHtml = bestDiscount ? `
-        <div class="hero-subline">
-          <span><span class="discount-pill tabular" style="margin-right:6px;">${bestDiscount.pct}%↓</span>최대 할인 · <strong>${escapeHtml(bestDiscount.film.name)}</strong> <span class="orig-price tabular">${formatPrice(bestDiscount.film.originalPrice)}</span> <strong class="tabular">${formatPrice(getEffectivePrice(bestDiscount.film))}</strong></span>
-          <a href="${escapeHtml(bestDiscount.film.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(bestDiscount.film.seller)} ↗</a>
-        </div>
-      ` : "";
-
-      const roll120SubHtml = roll120 ? `
-        <div class="hero-subline">
-          <span>120mm 최저가 · <strong>${escapeHtml(roll120.name)}</strong> <strong class="tabular">${formatPrice(getEffectivePrice(roll120))}</strong> <span class="unit-price tabular">(약 ${getUnitPrice(roll120).toLocaleString("ko-KR")}원/컷)</span></span>
-          <a href="${escapeHtml(roll120.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(roll120.seller)} ↗</a>
-        </div>
-      ` : "";
-
-      const subHtml = (discSubHtml || roll120SubHtml) ? `<div class="hero-subline-stack">${discSubHtml}${roll120SubHtml}</div>` : "";
-
       document.getElementById("heroTile").innerHTML = `
-        <div class="section-eyebrow"><span class="live-dot"></span>오늘의 최저가</div>
-        <div class="hero-picks">${picksHtml}</div>
-        ${subHtml}
+        <div class="section-eyebrow"><span class="live-dot"></span>오늘의 최대 할인 TOP 3</div>
+        <div class="hero-picks">${picksHtml || `<div style="color:var(--text-secondary);font-size:13px;">현재 할인 정보가 확인된 구매 가능 필름이 없습니다.</div>`}</div>
       `;
     }
 
@@ -5099,7 +5289,7 @@
     function renderFilterChips() {
       const container = document.getElementById("filterChips");
       const chips = [
-        { group: "reset", value: "전체", label: "전체", active: state.brand === "전체" && state.type === "전체" && state.format === "전체" && !state.onlyInStock && !state.onlyFav },
+        { group: "reset", value: "전체", label: "전체", active: state.brand === "전체" && state.type === "전체" && state.format === "전체" && !state.showUnavailable && !state.onlyFav },
         { divider: true },
         { group: "brand", value: "코닥", label: "코닥", active: state.brand === "코닥" },
         { group: "brand", value: "씨네스틸", label: "씨네스틸", active: state.brand === "씨네스틸" },
@@ -5120,7 +5310,7 @@
         { group: "format", value: "120mm", label: "120mm", active: state.format === "120mm" },
         { group: "format", value: "즉석", label: "즉석", active: state.format === "즉석" },
         { divider: true },
-        { group: "stock", value: "1", label: "구매 가능만", active: state.onlyInStock },
+        { group: "stock", value: "1", label: "품절·미확인 보기", active: state.showUnavailable },
         { group: "fav", value: "1", label: "♥ " + (state.favs.size || ""), active: state.onlyFav }
       ];
 
@@ -5137,7 +5327,7 @@
             state.brand = "전체";
             state.type = "전체";
             state.format = "전체";
-            state.onlyInStock = false;
+            state.showUnavailable = false;
             state.onlyFav = false;
           } else if (g === "brand") {
             state.brand = state.brand === v ? "전체" : v;
@@ -5146,7 +5336,7 @@
           } else if (g === "format") {
             state.format = state.format === v ? "전체" : v;
           } else if (g === "stock") {
-            state.onlyInStock = !state.onlyInStock;
+            state.showUnavailable = !state.showUnavailable;
           } else if (g === "fav") {
             state.onlyFav = !state.onlyFav;
           }
@@ -5162,7 +5352,7 @@
         if (state.brand !== "전체" && f.brand !== state.brand) return false;
         if (state.type !== "전체" && f.type !== state.type) return false;
         if (state.format !== "전체" && f.format !== state.format) return false;
-        if (state.onlyInStock && !isAvailable(f)) return false;
+        if (!state.showUnavailable && !isAvailable(f)) return false;
         if (state.onlyFav && !state.favs.has(f.id)) return false;
         if (q) {
           const hay = `${f.name} ${f.en} ${f.brand} ${f.brandShort} ${f.seller} ${f.isoLabel} ${f.format} ${f.type}`.toLowerCase();
@@ -5183,12 +5373,6 @@
         if (state.sort === "price-asc") {
           if (avA !== avB) return avA ? -1 : 1;
           return (getEffectivePrice(a) ?? Infinity) - (getEffectivePrice(b) ?? Infinity);
-        }
-        if (state.sort === "unit-asc") {
-          if (avA !== avB) return avA ? -1 : 1;
-          const uA = getUnitPrice(a) ?? Infinity;
-          const uB = getUnitPrice(b) ?? Infinity;
-          return uA - uB;
         }
         if (state.sort === "price-desc") {
           if (avA !== avB) return avA ? -1 : 1;
@@ -5243,8 +5427,13 @@
           const cmp = state.compare.includes(f.id);
           const priceText = avail ? formatPrice(ep) : (f.statusLabel === "단종/품절" ? "단종" : f.statusLabel === "미확인" ? "미확인" : "품절·미확인");
 
+          const pct = getDiscountPct(f);
+          const accent = getBrandAccent(f);
+          const scanTag = hasScanIncluded(f) ? `<span class="note-tag">현상스캔 포함</span>` : "";
+          const metaHtml = renderPriceMetaHtml(f);
+
           return `
-            <article class="film-card ${avail ? "" : "is-unavailable"}" data-open-detail="${escapeHtml(f.id)}">
+            <article class="film-card ${avail ? "" : "is-unavailable"}" style="--brand-accent:${accent};" data-open-detail="${escapeHtml(f.id)}">
               <div class="card-top">
                 <div class="canister-box">${renderCanisterSVG(f, "card")}</div>
                 <div class="card-actions-top" style="display:flex; align-items:center; gap:6px;">
@@ -5257,14 +5446,17 @@
               </div>
               <div class="card-body">
                 <h2 class="card-name">${escapeHtml(f.name)}</h2>
-                <div class="card-en">${escapeHtml(f.en || "")}</div>
-                <div class="card-spec">${escapeHtml(f.isoLabel || ("ISO " + f.iso))} · ${escapeHtml(f.format)}</div>
-                <div class="card-price-row">
-                  <span class="card-price tabular ${avail ? "" : "unavailable"}">${priceText}</span>
-                  ${getDiscountPct(f) !== null ? `<span class="discount-pill tabular">${getDiscountPct(f)}%↓</span><span class="orig-price tabular">${formatPrice(f.originalPrice)}</span>` : ""}
-                  
+                ${scanTag}
+                <div class="card-price-stack">
+                  <div class="card-orig-row">
+                    ${pct !== null ? `<span class="orig-price tabular">${formatPrice(f.originalPrice)}</span>` : ""}
+                  </div>
+                  <div class="card-price-main">
+                    <span class="card-price tabular ${avail ? "" : "unavailable"}">${priceText}</span>
+                    ${pct !== null ? `<span class="discount-pill tabular">${pct}%↓</span>` : ""}
+                  </div>
                 </div>
-                <div class="price-meta-row">${renderPriceMetaHtml(f)}</div>
+                ${metaHtml ? `<div class="price-meta-row">${metaHtml}</div>` : ""}
               </div>
               <div class="card-footer">
                 <a class="seller-link" href="${escapeHtml(f.url || "#")}" target="_blank" rel="noopener noreferrer" data-stop-prop="1">
@@ -5284,25 +5476,29 @@
           const cmp = state.compare.includes(f.id);
           const priceText = avail ? formatPrice(ep) : (f.statusLabel === "단종/품절" ? "단종" : f.statusLabel === "미확인" ? "미확인" : "품절·미확인");
 
+          const pct = getDiscountPct(f);
+          const accent = getBrandAccent(f);
+          const scanTag = hasScanIncluded(f) ? `<span class="note-tag" style="margin-left:6px;">현상스캔 포함</span>` : "";
+          const metaHtml = renderPriceMetaHtml(f);
+
           return `
-            <tr class="${avail ? "" : "is-unavailable"}">
+            <tr class="${avail ? "" : "is-unavailable"}" style="--brand-accent:${accent};">
               <td>
                 <div class="list-film-cell" data-open-detail="${escapeHtml(f.id)}">
                   <div class="list-mini-art">${renderCanisterSVG(f, "mini")}</div>
                   <div>
-                    <div class="list-name">${escapeHtml(f.name)} ${f.isCustom ? `<span class="custom-badge">직접</span>` : ""}</div>
-                    <div class="list-en">${escapeHtml(f.en || "")}</div>
+                    <div class="list-name">${escapeHtml(f.name)}${f.isCustom ? ` <span class="custom-badge">직접</span>` : ""}${scanTag}</div>
                   </div>
                 </div>
               </td>
               <td class="list-spec">${escapeHtml(f.isoLabel || ("ISO " + f.iso))} · ${escapeHtml(f.format)}</td>
               <td class="col-discount">
-                ${getDiscountPct(f) !== null ? `<span class="discount-pill tabular">${getDiscountPct(f)}%↓</span>` : `<span class="list-discount-val none">—</span>`}
+                ${pct !== null ? `<span class="discount-pill tabular">${pct}%↓</span>` : `<span class="list-discount-val none">—</span>`}
               </td>
               <td class="col-price">
-                ${getDiscountPct(f) !== null ? `<span class="orig-price tabular" style="margin-right:6px;">${formatPrice(f.originalPrice)}</span>` : ""}
+                ${pct !== null ? `<span class="orig-price tabular" style="margin-right:6px;">${formatPrice(f.originalPrice)}</span>` : ""}
                 <span class="list-price tabular ${avail ? "" : "unavailable"}">${priceText}</span>
-                ${avail ? `<div class="price-meta-row" style="justify-content:flex-end;">${renderPriceMetaHtml(f)}</div>` : ""}
+                ${metaHtml ? `<div class="price-meta-row" style="justify-content:flex-end;">${metaHtml}</div>` : ""}
               </td>
               <td>
                 <a class="seller-link" href="${escapeHtml(f.url || "#")}" target="_blank" rel="noopener noreferrer">
@@ -5409,7 +5605,6 @@
       document.getElementById("compareGrid").innerHTML = picked.map(f => {
         const avail = isAvailable(f);
         const ep = getEffectivePrice(f);
-        const unit = getUnitPrice(f);
         const photos = getFilmPhotos(f);
         const art = photos.length > 0
           ? `<img src="${escapeHtml(photos[0])}" alt="${escapeHtml(f.name)}" />`
@@ -5431,7 +5626,6 @@
               <div class="compare-row"><span>ISO</span><span class="tabular">${escapeHtml(f.isoLabel || f.iso)}</span></div>
               <div class="compare-row"><span>포맷 · 매수</span><span>${escapeHtml(f.format)} · ${getShotCount(f)}매</span></div>
               <div class="compare-row"><span>타입</span><span>${escapeHtml(f.type)}</span></div>
-              <div class="compare-row"><span>1컷당 단가</span><span class="tabular">${unit !== null ? `약 ${unit.toLocaleString("ko-KR")}원` : "-"}</span></div>
             </div>
             <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">${escapeHtml(f.desc || "등록된 특징 메모가 없습니다.")}</p>
             <a class="detail-cta-link" style="height:38px; font-size:12.5px;" href="${escapeHtml(f.url || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.seller || "판매처")} ↗</a>
@@ -5628,7 +5822,7 @@
             shipping,
             inStock: inStockRaw === "true" || inStockRaw === "1" || inStockRaw === "y",
             statusLabel: price !== null ? "구매 가능" : "미확인",
-            seller: get("seller", "네이버 쇼핑 검색"),
+            seller: get("seller", "Film09"),
             url: get("url", "#"),
             desc: get("desc", "")
           };
@@ -5936,7 +6130,7 @@
       state.brand = "전체";
       state.type = "전체";
       state.format = "전체";
-      state.onlyInStock = false;
+      state.showUnavailable = false;
       state.onlyFav = false;
       renderFilmsTab();
     });
@@ -6155,7 +6349,7 @@
       return {
         noDirect: {
           label: "직링크 없음",
-          items: all.filter(f => f.seller === "네이버 쇼핑 검색" || (f.url || "").includes("search.shopping.naver.com"))
+          items: all.filter(f => f.seller === "Film09" || (f.url || "").includes("search.shopping.naver.com"))
         },
         priceMissing: {
           label: "가격·재고 미확인",
