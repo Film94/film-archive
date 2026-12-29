@@ -2625,16 +2625,19 @@
       z-index: 1;
     }
     .lab-map-fallback {
+      position: relative;
+      z-index: 20;
       width: 100%;
       height: 100%;
+      background: #F5F5F7;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: #6E6E73;
+      color: #48484A;
       font-size: 13px;
-      padding: 16px;
+      padding: 18px;
       text-align: center;
     }
     .lab-modal-info {
@@ -2731,6 +2734,332 @@
       transition: opacity 0.2s ease;
     }
     .lab-toast.show { opacity: 1; }
+  
+    /* Report button subtle Apple pill */
+    .hdr-report-btn {
+      background: rgba(245, 245, 247, 0.72);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 12px;
+      padding: 0 12px;
+      height: 34px;
+      gap: 5px;
+    }
+    .hdr-report-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    [data-theme="dark"] .hdr-report-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    [data-theme="dark"] .hdr-report-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Report modal (Apple Bento) */
+    .report-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .report-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .report-modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+      padding: 26px 26px 24px;
+      transform: translateY(10px) scale(0.975);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .report-modal-backdrop.open .report-modal-card {
+      transform: translateY(0) scale(1);
+    }
+    .report-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .report-modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .report-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #F5F5F7;
+      color: var(--text-secondary);
+      font-size: 19px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .report-modal-close:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+    [data-theme="dark"] .report-modal-close {
+      background: var(--surface-subtle);
+    }
+    .report-modal-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+    .report-segment {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+    [data-theme="dark"] .report-segment {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+    .report-seg-btn {
+      height: 34px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .report-seg-btn:hover {
+      color: var(--text);
+    }
+    .report-seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .report-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .report-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .report-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .report-req {
+      color: #D93025;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .report-opt {
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 400;
+    }
+    .report-input,
+    .report-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: #F5F5F7;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.45;
+      padding: 11px 13px;
+      outline: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    [data-theme="dark"] .report-input,
+    [data-theme="dark"] .report-textarea {
+      background: var(--surface-subtle);
+    }
+    .report-input::placeholder,
+    .report-textarea::placeholder {
+      color: #86868B;
+      font-size: 13px;
+    }
+    .report-input:focus,
+    .report-textarea:focus {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+    }
+    [data-theme="dark"] .report-input:focus,
+    [data-theme="dark"] .report-textarea:focus {
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 3px rgba(245, 245, 247, 0.12);
+    }
+    .report-textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+    .report-error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 59, 48, 0.08);
+      border: 1px solid rgba(255, 59, 48, 0.22);
+      color: #C62828;
+      font-size: 12.5px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .report-error.show {
+      display: block;
+    }
+    [data-theme="dark"] .report-error {
+      color: #FF6961;
+      background: rgba(255, 69, 58, 0.14);
+      border-color: rgba(255, 69, 58, 0.3);
+    }
+    .report-submit-btn {
+      margin-top: 4px;
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .report-submit-btn:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+    .report-submit-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .report-submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .report-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      display: none;
+      animation: reportSpin 0.7s linear infinite;
+    }
+    [data-theme="dark"] .report-spinner {
+      border-color: rgba(0, 0, 0, 0.25);
+      border-top-color: #000000;
+    }
+    .report-submit-btn.loading .report-spinner {
+      display: inline-block;
+    }
+    @keyframes reportSpin {
+      to { transform: rotate(360deg); }
+    }
+    .report-view-panel {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .report-view-panel.hidden {
+      display: none;
+    }
+    .report-success-view {
+      padding: 20px 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .report-check-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(29, 138, 78, 0.11);
+      color: var(--ok);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .report-success-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .report-success-desc {
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+    @media (max-width: 640px) {
+      .hdr-report-btn {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+      .report-modal-card {
+        padding: 22px 20px 20px;
+        border-radius: 20px;
+      }
+      .report-modal-title {
+        font-size: 18px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2751,6 +3080,7 @@
           <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
         </div>
         <button id="auditModalBtn" class="hdr-action-btn" type="button" title="누락·미확인 데이터 현황">현황</button>
+        <button id="reportModalBtn" class="hdr-action-btn hdr-report-btn" type="button" title="정보 제보 및 수정·추가 요청">정보 제보</button>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드 전환" title="라이트 / 다크 전환">
           <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg id="themeIconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
@@ -4934,7 +5264,7 @@
     "specialDetail": "자가 스캔 가능 · 현상·스캔권 판매",
     "scanRes": "3000×2000 (자가 스캔 가능)",
     "hours": "월~금 12:00~20:00 · 토~일 12:00~18:00 (목 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B3%A0%EB%9E%98%EC%82%AC%EC%A7%84%EA%B4%80",
+    "url": "https://map.naver.com/p/search/%EA%B3%A0%EB%9E%98%EC%82%AC%EC%A7%84%EA%B4%80",
     "officialUrl": "https://smartstore.naver.com/slowlens",
     "priceUpdated": "2026-12-02",
     "phone": "02-2266-2191",
@@ -4968,7 +5298,7 @@
     "specialDetail": "M·L 화질 선택 · 스캔 단독 가능",
     "scanRes": "1545×1024",
     "hours": "월~토 13:00~18:00 (일 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8",
+    "url": "https://map.naver.com/p/search/%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%84%9C%EC%9A%B8",
     "officialUrl": "https://filmlog.co.kr/",
     "priceUpdated": "2026-12-02",
     "phone": "02-2276-1515",
@@ -4998,7 +5328,7 @@
     "specialDetail": "필름·카메라 판매 매장 겸 현상소",
     "scanRes": "3000×2000",
     "hours": "매일 12:00~19:00 (명절 제외 연중무휴)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%98%EB%A6%AC%EC%B9%B4%EB%A9%94%EB%9D%BC",
+    "url": "https://map.naver.com/p/search/%EC%97%98%EB%A6%AC%EC%B9%B4%EB%A9%94%EB%9D%BC",
     "officialUrl": "https://www.allycamera.com/films/",
     "priceUpdated": "2026-12-02",
     "phone": "1666-0136",
@@ -5031,7 +5361,7 @@
     "specialDetail": "",
     "scanRes": "2735×1830",
     "hours": "월~금 11:00~19:00 · 토~일 13:00~19:00 (수 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%9D%EC%9A%B0%EC%82%BC%EB%A6%BC",
+    "url": "https://map.naver.com/p/search/%EB%A7%9D%EC%9A%B0%EC%82%BC%EB%A6%BC",
     "officialUrl": "https://pf.kakao.com/_wrxkdj",
     "priceUpdated": "2026-12-02",
     "phone": "0507-1309-0563",
@@ -5068,7 +5398,7 @@
     "specialDetail": "APS·110·127·220 등 특수 포맷 가능",
     "scanRes": "2300×1500",
     "hours": "월~금 10:30~18:30 (토·일 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%EB%A7%88%EB%A3%A8",
+    "url": "https://map.naver.com/p/search/%ED%8F%AC%ED%86%A0%EB%A7%88%EB%A3%A8",
     "officialUrl": "https://fotomaru.com/",
     "priceUpdated": "2026-12-02",
     "phone": "070-8235-4911",
@@ -5105,7 +5435,7 @@
     "specialDetail": "",
     "scanRes": "3088×2048",
     "hours": "매일 10:00~19:00",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%B0%EB%82%A8%ED%95%84%EB%A6%84",
+    "url": "https://map.naver.com/p/search/%EC%97%B0%EB%82%A8%20%ED%95%84%EB%A6%84",
     "officialUrl": "https://ynfilm.co.kr/",
     "priceUpdated": "2026-12-02",
     "phone": "010-2807-3405",
@@ -5142,7 +5472,7 @@
     "specialDetail": "컬러 선불 4롤 16,000원",
     "scanRes": "2681×1807",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%BC%EC%82%BC%EC%98%A4%EC%82%BC%EC%9C%A1",
+    "url": "https://map.naver.com/p/search/%EC%9D%BC%EC%82%BC%EC%98%A4%EC%82%BC%EC%9C%A1",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "colorSub": "고해상 10,000 · 120 9,000",
@@ -5176,7 +5506,7 @@
     "specialDetail": "",
     "scanRes": "3000×2000",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%A5%EC%83%81%ED%95%84%EB%A6%84",
+    "url": "https://map.naver.com/p/search/%EC%98%A5%EC%83%81%ED%95%84%EB%A6%84",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "colorSub": "고해상 10,000 · 120 미취급",
@@ -5208,7 +5538,7 @@
     "specialDetail": "",
     "scanRes": "3602×2397",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%B0%EC%84%B1%EC%83%81%EC%82%AC",
+    "url": "https://map.naver.com/p/search/%EC%9A%B0%EC%84%B1%EC%83%81%EC%82%AC",
     "priceUpdated": "2026-12-02",
     "phone": "02-764-4441",
     "colorSub": "120 미취급",
@@ -5241,7 +5571,7 @@
     "specialDetail": "현금/계좌이체 시 고화질 스캔",
     "scanRes": "2700×1800",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%AF%B8%EB%A6%BC%EC%82%AC%EC%A7%84%EA%B4%80",
+    "url": "https://map.naver.com/p/search/%EB%AF%B8%EB%A6%BC%EC%82%AC%EC%A7%84%EA%B4%80",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "colorSub": "120 10,000",
@@ -5276,7 +5606,7 @@
     "specialDetail": "",
     "scanRes": "2300×1500",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8C%94%EB%A0%88%ED%8A%B8%EC%82%AC%EC%A7%84%EA%B4%80",
+    "url": "https://map.naver.com/p/search/%ED%8C%94%EB%A0%88%ED%8A%B8%20%EC%82%AC%EC%A7%84%EA%B4%80",
     "officialUrl": "https://pf.kakao.com/_ryrdT",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
@@ -5309,7 +5639,7 @@
     "specialDetail": "암실 체험·교육 운영",
     "scanRes": "1000~2000DPI 밀착 스캔",
     "hours": "오후 1시부터 접수 (마감·휴무 방문 전 확인)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C66",
+    "url": "https://map.naver.com/p/search/%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C%2066",
     "priceUpdated": "2026-10",
     "phone": "방문 전 확인",
     "colorSub": "흑백 전용",
@@ -5339,7 +5669,7 @@
     "specialDetail": "이마콘 X5 드럼스캔·흑백 전용액",
     "scanRes": "고해상·드럼스캔 옵션",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%B3%B4%EB%8B%A4%EB%B4%84",
+    "url": "https://map.naver.com/p/search/%EB%B3%B4%EB%8B%A4%EB%B4%84",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "colorSub": "120 8,000",
@@ -5371,7 +5701,7 @@
     "specialDetail": "",
     "scanRes": "2700×1830",
     "hours": "평일 10:00~20:00 · 토 10:00~18:00 (일·공휴일 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%83%80%EC%9E%84%ED%8F%AC%ED%86%A0",
+    "url": "https://map.naver.com/p/search/%ED%83%80%EC%9E%84%ED%8F%AC%ED%86%A0",
     "officialUrl": "https://www.timephoto.co.kr/",
     "priceUpdated": "2026-12-02",
     "phone": "02-2269-5025",
@@ -5405,7 +5735,7 @@
     "specialDetail": "",
     "scanRes": "2728×1830",
     "hours": "월~금 09:00~19:00",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%ED%94%BC%EC%95%84",
+    "url": "https://map.naver.com/p/search/%ED%8F%AC%ED%86%A0%ED%94%BC%EC%95%84",
     "officialUrl": "https://www.photopia.co.kr/",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
@@ -5437,7 +5767,7 @@
     "specialDetail": "4×5 현상·밀착 인화 가능",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20B%26W%20%ED%9D%91%EB%B0%B1%ED%98%84%EC%83%81%EC%86%8C",
+    "url": "https://map.naver.com/p/search/B%26W%20%ED%9D%91%EB%B0%B1%20%ED%98%84%EC%83%81%EC%86%8C",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "colorSub": "흑백 전용",
@@ -5468,7 +5798,7 @@
     "specialDetail": "TIFF 스캔 옵션",
     "scanRes": "최대 6000×4000",
     "hours": "평일 13:30~20:30 · 주말 12:00~20:30",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%ED%99%8D%EB%8C%80%EC%A0%90",
+    "url": "https://map.naver.com/p/search/%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%ED%99%8D%EB%8C%80%EC%A0%90",
     "priceUpdated": "2026-10",
     "phone": "0507-1392-3155",
     "colorSub": "Mid 7,000 · High 9,000 · 120 5,500~",
@@ -5501,7 +5831,7 @@
     "specialDetail": "롤 필름 현상·스캔 (카페 겸 운영)",
     "scanRes": "방문 전 확인",
     "hours": "12:00~19:00 (월 휴무)",
-    "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%EB%9E%A9",
+    "url": "https://map.naver.com/p/search/%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%EB%9E%A9",
     "priceUpdated": "2026-12-02",
     "phone": "방문 전 확인",
     "lat": 37.5706,
@@ -5521,7 +5851,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EB%94%94%EB%A0%88%ED%8A%B8%EB%A1%9C",
+    "url": "https://map.naver.com/p/search/%EB%94%94%EB%A0%88%ED%8A%B8%EB%A1%9C",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5549,7 +5879,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%88%98%EC%9B%90%EC%B9%BC%EB%9D%BC%ED%98%84%EC%83%81%EC%86%8C",
+    "url": "https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%B9%BC%EB%9D%BC%20%ED%98%84%EC%83%81%EC%86%8C",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5572,7 +5902,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%84%B1%EB%82%A8%20%EB%AA%A8%EB%9E%80%ED%98%84%EC%83%81%EC%86%8C",
+    "url": "https://map.naver.com/p/search/%EB%AA%A8%EB%9E%80%20%ED%98%84%EC%83%81%EC%86%8C",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5596,7 +5926,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%84%B1%EB%82%A8%20%ED%8C%90%EA%B5%90%20%EC%BD%94%EB%8B%A5",
+    "url": "https://map.naver.com/p/search/%ED%8C%90%EA%B5%90%20%EC%BD%94%EB%8B%A5",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5619,7 +5949,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm",
+    "url": "https://map.naver.com/p/search/the%2035mm",
     "colorPrice135": 6000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": 11000,
@@ -5648,7 +5978,7 @@
     "formats": [
       "35mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%8C%80%EA%B5%AC%EC%B9%BC%EB%9D%BC",
+    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%B9%BC%EB%9D%BC",
     "colorPrice135": 5000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5674,7 +6004,7 @@
     "formats": [
       "35mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%8C%80%EA%B5%AC%EC%A0%90",
+    "url": "https://map.naver.com/p/search/%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%8C%80%EA%B5%AC%EC%A0%90",
     "colorPrice135": 5000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5704,7 +6034,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%2088%ED%95%84%EB%A6%84",
+    "url": "https://map.naver.com/p/search/88%ED%95%84%EB%A6%84",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5731,7 +6061,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B0%84%EC%A7%80%EC%82%AC%EC%A7%84%EA%B4%80",
+    "url": "https://map.naver.com/p/search/%EA%B0%84%EC%A7%80%EC%82%AC%EC%A7%84%EA%B4%80",
     "colorPrice135": 6000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5760,7 +6090,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%86%A0%ED%94%BD%EC%B9%BC%EB%9D%BC",
+    "url": "https://map.naver.com/p/search/%ED%86%A0%ED%94%BD%EC%B9%BC%EB%9D%BC",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5784,7 +6114,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%B6%80%EC%82%B0%EC%A0%90",
+    "url": "https://map.naver.com/p/search/%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%B6%80%EC%82%B0%EC%A0%90",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5807,7 +6137,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%99%94%EB%AA%A9%ED%8F%AC%ED%86%A0",
+    "url": "https://map.naver.com/p/search/%ED%99%94%EB%AA%A9%ED%8F%AC%ED%86%A0",
     "colorPrice135": null,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -5834,7 +6164,7 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
+    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
     "colorPrice135": 6000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": 9000,
@@ -5864,7 +6194,7 @@
     "formats": [
       "35mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
+    "url": "https://map.naver.com/p/search/%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
     "colorPrice135": 8500,
     "colorDetail": "방문 전 확인",
     "bwPrice135": 11500,
@@ -5893,7 +6223,7 @@
     "formats": [
       "35mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%8F%99%EB%B0%A9%EC%82%AC%EC%A7%84%EA%B4%80",
+    "url": "https://map.naver.com/p/search/%EB%8F%99%EB%B0%A9%EC%82%AC%EC%A7%84%EA%B4%80",
     "colorPrice135": 8000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
@@ -7522,11 +7852,20 @@
     let _labMapAuthFailed = false;
     let _activeLab = null;
 
+    function renderLabMapFallback(mapEl, msg) {
+      if (_labNaverMap) {
+        try { _labNaverMap.destroy(); } catch (_) {}
+        _labNaverMap = null;
+      }
+      mapEl.style.background = "#F5F5F7";
+      mapEl.innerHTML = `<div class="lab-map-fallback"><div>${msg}</div><div style="font-size:12px;color:#6E6E73;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
+    }
+
     window.navermap_authFailure = function () {
       _labMapAuthFailed = true;
       const mapEl = document.getElementById("labModalMap");
-      if (mapEl && _activeLab) {
-        mapEl.innerHTML = `<div class="lab-map-fallback"><div>네이버 지도 인증 대기 중입니다. (Web 서비스 URL에 <strong>https://2jjunoh-sys.github.io</strong> 등록 필요)</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 바로 확인하세요.</div></div>`;
+      if (mapEl) {
+        renderLabMapFallback(mapEl, "네이버 지도 인증 대기 중입니다. (Web 서비스 URL: <strong>https://film94.github.io</strong>)");
       }
     };
 
@@ -7632,7 +7971,7 @@
           }
         }, 60);
       } else if (_labMapAuthFailed) {
-        mapEl.innerHTML = `<div class="lab-map-fallback"><div>네이버 지도 인증 대기 중입니다. (Web 서비스 URL에 <strong>https://2jjunoh-sys.github.io</strong> 등록 필요)</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 바로 확인하세요.</div></div>`;
+        renderLabMapFallback(mapEl, "네이버 지도 인증 대기 중입니다. (Web 서비스 URL: <strong>https://film94.github.io</strong>)");
       } else {
         const msg = (typeof lab.lat !== "number" || typeof lab.lng !== "number")
           ? "상세 좌표가 아직 확인되지 않았습니다."
@@ -7676,6 +8015,223 @@
         }
       }
     });
+  </script>
+
+
+  <div id="reportModal" class="report-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="report-modal-card">
+      <div id="reportFormView" class="report-view-panel">
+        <div class="report-modal-head">
+          <h2 id="reportModalTitle" class="report-modal-title">정보 제보</h2>
+          <button id="reportModalClose" class="report-modal-close" type="button" aria-label="닫기">×</button>
+        </div>
+        <p class="report-modal-desc">잘못된 정보나 새로 추가하고 싶은 필름·현상소가 있다면 알려주세요. 확인 후 빠른 시일 내에 반영하겠습니다.</p>
+
+        <div class="report-segment" role="radiogroup" aria-label="제보 구분">
+          <button type="button" class="report-seg-btn active" data-category="필름" aria-checked="true" role="radio">필름</button>
+          <button type="button" class="report-seg-btn" data-category="현상소" aria-checked="false" role="radio">현상소</button>
+          <button type="button" class="report-seg-btn" data-category="기타" aria-checked="false" role="radio">기타</button>
+        </div>
+
+        <form id="reportForm" class="report-form" novalidate>
+          <div class="report-field">
+            <label class="report-label" for="reportTarget">대상 이름 <span class="report-opt">(선택)</span></label>
+            <input id="reportTarget" class="report-input" type="text" placeholder="예: 코닥 포트라 400 또는 고래사진관" autocomplete="off" />
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="reportDetail">수정·추가할 내용 <span class="report-req">필수</span></label>
+            <textarea id="reportDetail" class="report-textarea" placeholder="가격 변동, 영업시간 수정, 신규 필름·현상소 추가 요청 등을 적어주세요." required></textarea>
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="reportRef">참고 링크 또는 사진관 주소 <span class="report-opt">(선택)</span></label>
+            <input id="reportRef" class="report-input" type="text" placeholder="예: https://... 또는 도로명 주소" autocomplete="off" />
+          </div>
+
+          <div class="report-field">
+            <label class="report-label" for="reportEmail">회신받을 이메일 <span class="report-opt">(선택)</span></label>
+            <input id="reportEmail" class="report-input" type="email" placeholder="예: name@example.com" autocomplete="email" />
+          </div>
+
+          <div id="reportError" class="report-error" role="alert"></div>
+
+          <button id="reportSubmitBtn" class="report-submit-btn" type="submit">
+            <span class="report-spinner" aria-hidden="true"></span>
+            <span id="reportSubmitLabel">제보 보내기</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="reportSuccessView" class="report-view-panel report-success-view hidden" role="status" aria-live="polite">
+        <div class="report-check-circle" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 class="report-success-title">제보가 접수되었습니다</h3>
+        <p class="report-success-desc">소중한 정보 보내주셔서 감사합니다.<br>확인 후 빠른 시일 내에 반영하겠습니다.</p>
+        <button id="reportSuccessClose" class="report-submit-btn" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ENDPOINT = "https://formsubmit.co/ajax/fukoji286@gmail.com";
+      const modal = document.getElementById("reportModal");
+      const openBtn = document.getElementById("reportModalBtn");
+      const closeBtn = document.getElementById("reportModalClose");
+      const successCloseBtn = document.getElementById("reportSuccessClose");
+      const formView = document.getElementById("reportFormView");
+      const successView = document.getElementById("reportSuccessView");
+      const form = document.getElementById("reportForm");
+      const segBtns = Array.from(document.querySelectorAll(".report-seg-btn"));
+      const targetInput = document.getElementById("reportTarget");
+      const detailInput = document.getElementById("reportDetail");
+      const refInput = document.getElementById("reportRef");
+      const emailInput = document.getElementById("reportEmail");
+      const errorBox = document.getElementById("reportError");
+      const submitBtn = document.getElementById("reportSubmitBtn");
+      const submitLabel = document.getElementById("reportSubmitLabel");
+
+      let selectedCategory = "필름";
+      let isSubmitting = false;
+
+      function setError(msg) {
+        if (!msg) {
+          errorBox.textContent = "";
+          errorBox.classList.remove("show");
+          return;
+        }
+        errorBox.textContent = msg;
+        errorBox.classList.add("show");
+      }
+
+      function setCategory(cat) {
+        selectedCategory = cat;
+        segBtns.forEach((btn) => {
+          const active = btn.dataset.category === cat;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-checked", active ? "true" : "false");
+        });
+      }
+
+      function resetReportModal() {
+        form.reset();
+        setCategory("필름");
+        setError("");
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("loading");
+        submitLabel.textContent = "제보 보내기";
+        formView.classList.remove("hidden");
+        successView.classList.add("hidden");
+      }
+
+      function openReportModal() {
+        resetReportModal();
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => targetInput.focus(), 180);
+      }
+
+      function closeReportModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      segBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setCategory(btn.dataset.category));
+      });
+
+      openBtn?.addEventListener("click", openReportModal);
+      closeBtn?.addEventListener("click", closeReportModal);
+      successCloseBtn?.addEventListener("click", closeReportModal);
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeReportModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal?.classList.contains("open")) {
+          closeReportModal();
+        }
+      });
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const target = targetInput.value.trim();
+        const detail = detailInput.value.trim();
+        const ref = refInput.value.trim();
+        const email = emailInput.value.trim();
+
+        if (!detail) {
+          setError("수정·추가할 내용을 입력해 주세요.");
+          detailInput.focus();
+          return;
+        }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError("회신받을 이메일 형식을 확인해 주세요.");
+          emailInput.focus();
+          return;
+        }
+
+        setError("");
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.classList.add("loading");
+        submitLabel.textContent = "전송 중...";
+
+        const nowKst = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
+        const subjectTarget = target || detail.slice(0, 24);
+        const payload = {
+          _subject: `[필름 아카이브 제보] ${selectedCategory} · ${subjectTarget}`,
+          _template: "table",
+          _captcha: "false",
+          "구분": selectedCategory,
+          "대상 이름": target || "(미입력)",
+          "수정·추가 내용": detail,
+          "참고 링크 / 주소": ref || "(미입력)",
+          "회신 이메일": email || "(미입력)",
+          "제보 시각 (KST)": nowKst,
+          "페이지": window.location.href
+        };
+
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          let data = null;
+          try { data = await res.json(); } catch (_) {}
+
+          const ok = res.ok && (!data || data.success === true || data.success === "true");
+          if (ok) {
+            formView.classList.add("hidden");
+            successView.classList.remove("hidden");
+          } else {
+            const msg = (data && data.message) ? String(data.message) : "";
+            if (/activat/i.test(msg)) {
+              setError("메일 수신 활성화가 필요합니다. 잠시 후 다시 시도해 주세요.");
+            } else {
+              setError("전송에 실패했습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.");
+            }
+          }
+        } catch (_) {
+          setError("전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("loading");
+          submitLabel.textContent = "제보 보내기";
+        }
+      });
+    })();
   </script>
 
 </body>
