@@ -23,13 +23,22 @@
       "colorDetail": "135 기본 6,000원 (고해상 9,000원) · 120 7,000원 (고해상 10,000원)",
       "bwPrice135": 8000,
       "bwDetail": "135 기본 8,000원 (고해상 11,000원) · 120 8,000원 (고해상 11,000원)",
-      "specialDetail": "E-6 10,000원 · ECN-2 7,000원",
+      "specialDetail": "자가 스캔 가능 · 현상·스캔권 판매",
       "scanRes": "3000×2000 (자가 스캔 가능)",
       "hours": "월~금 12:00~20:00 · 토~일 12:00~18:00 (목 휴무)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B3%A0%EB%9E%98%EC%82%AC%EC%A7%84%EA%B4%80",
-      "officialUrl": "https://linktr.ee/goraestudio",
+      "officialUrl": "https://smartstore.naver.com/slowlens",
       "priceUpdated": "2026-12-02",
-      "phone": "02-2266-2191"
+      "phone": "02-2266-2191",
+      "officialLabel": "스마트스토어",
+      "colorSub": "고해상 9,000 · 120 7,000",
+      "bwSub": "고해상 11,000 · 120 8,000",
+      "slidePrice135": 10000,
+      "slideSub": "고해상 13,000 · 120 10,000",
+      "cinePrice135": 7000,
+      "cineSub": "고해상 8,000 · 120 미취급",
+      "lat": 37.5646,
+      "lng": 126.9923
     },
     {
       "id": "lab-seoul-filmlog",
@@ -54,7 +63,12 @@
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8",
       "officialUrl": "https://filmlog.co.kr/",
       "priceUpdated": "2026-12-02",
-      "phone": "02-2276-1515"
+      "phone": "02-2276-1515",
+      "officialLabel": "공식",
+      "colorSub": "고해상 11,500 · 120 미확인",
+      "bwSub": "고해상 14,500 · 120 미확인",
+      "lat": 37.5647,
+      "lng": 127.0086
     },
     {
       "id": "lab-seoul-ally",
@@ -79,7 +93,12 @@
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%98%EB%A6%AC%EC%B9%B4%EB%A9%94%EB%9D%BC",
       "officialUrl": "https://www.allycamera.com/films/",
       "priceUpdated": "2026-12-02",
-      "phone": "1666-0136"
+      "phone": "1666-0136",
+      "officialLabel": "공식",
+      "colorSub": "120 6,000",
+      "bwSub": "별도 문의",
+      "lat": 37.5679,
+      "lng": 126.9126
     },
     {
       "id": "lab-seoul-mangwoo",
@@ -101,13 +120,22 @@
       "colorDetail": "135 기본 5,000원 (고해상 10,000원) · 120 8,000원 (고해상 10,000원)",
       "bwPrice135": 9000,
       "bwDetail": "135 기본 9,000원 (고해상 13,000원) · 120 10,000원 (고해상 13,000원)",
-      "specialDetail": "E-6 14,000원 · ECN-2 10,000원",
+      "specialDetail": "",
       "scanRes": "2735×1830",
       "hours": "월~금 11:00~19:00 · 토~일 13:00~19:00 (수 휴무)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%9D%EC%9A%B0%EC%82%BC%EB%A6%BC",
       "officialUrl": "https://pf.kakao.com/_wrxkdj",
       "priceUpdated": "2026-12-02",
-      "phone": "0507-1309-0563"
+      "phone": "0507-1309-0563",
+      "officialLabel": "카카오채널",
+      "colorSub": "고해상 10,000 · 120 8,000",
+      "bwSub": "고해상 13,000 · 120 10,000",
+      "slidePrice135": 14000,
+      "slideSub": "고해상 17,000 · 120 15,000",
+      "cinePrice135": 10000,
+      "cineSub": "120 미취급",
+      "lat": 37.5665,
+      "lng": 126.9912
     },
     {
       "id": "lab-seoul-photomaru",
@@ -129,13 +157,22 @@
       "colorDetail": "135 기본 8,000원 (고해상 12,000원) · 120 10,000원 (고해상 18,000원)",
       "bwPrice135": 11000,
       "bwDetail": "135 기본 11,000원 (고해상 15,000원) · 120 12,000원 (고해상 20,000원)",
-      "specialDetail": "E-6 15,000원(고해상) · ECN-2 12,000원(고해상) · APS·110·127·220 가능",
+      "specialDetail": "APS·110·127·220 등 특수 포맷 가능",
       "scanRes": "2300×1500",
       "hours": "월~금 10:30~18:30 (토·일 휴무)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%EB%A7%88%EB%A3%A8",
       "officialUrl": "https://fotomaru.com/",
       "priceUpdated": "2026-12-02",
-      "phone": "070-8235-4911"
+      "phone": "070-8235-4911",
+      "officialLabel": "공식",
+      "colorSub": "고해상 12,000 · 120 10,000",
+      "bwSub": "고해상 15,000 · 120 12,000",
+      "slidePrice135": 15000,
+      "slideSub": "고해상 15,000 · 120 13,000",
+      "cinePrice135": 12000,
+      "cineSub": "고해상 12,000 · 120 미취급",
+      "lat": 37.5642,
+      "lng": 126.9901
     },
     {
       "id": "lab-seoul-yeonnam",
@@ -157,13 +194,22 @@
       "colorDetail": "135 고해상 8,000원 · 120 8,000원",
       "bwPrice135": null,
       "bwDetail": "120 11,000원 (135 별도 확인)",
-      "specialDetail": "E-6(120) 11,000원 · ECN-2(135) 10,000원",
+      "specialDetail": "",
       "scanRes": "3088×2048",
       "hours": "매일 10:00~19:00",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%B0%EB%82%A8%ED%95%84%EB%A6%84",
       "officialUrl": "https://ynfilm.co.kr/",
       "priceUpdated": "2026-12-02",
-      "phone": "010-2807-3405"
+      "phone": "010-2807-3405",
+      "officialLabel": "공식",
+      "colorSub": "고해상 8,000 · 120 8,000",
+      "bwSub": "120 11,000 (135 별도 확인)",
+      "slidePrice135": null,
+      "slideSub": "120 11,000",
+      "cinePrice135": 10000,
+      "cineSub": "120 미취급",
+      "lat": 37.5623,
+      "lng": 126.9255
     },
     {
       "id": "lab-seoul-13536",
@@ -185,12 +231,20 @@
       "colorDetail": "135 기본 5,500원 (고해상 10,000원) · 120 9,000원 (고해상 13,000원)",
       "bwPrice135": 10000,
       "bwDetail": "135 기본 10,000원 (고해상 14,000원) · 120 12,000원 (고해상 16,000원)",
-      "specialDetail": "E-6 10,000원 · ECN-2 16,000원 (선불 4롤 16,000원)",
+      "specialDetail": "컬러 선불 4롤 16,000원",
       "scanRes": "2681×1807",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%BC%EC%82%BC%EC%98%A4%EC%82%BC%EC%9C%A1",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "고해상 10,000 · 120 9,000",
+      "bwSub": "고해상 14,000 · 120 12,000",
+      "slidePrice135": 10000,
+      "slideSub": "고해상 14,000 · 120 12,000",
+      "cinePrice135": 16000,
+      "cineSub": "120 미취급",
+      "lat": 37.5637,
+      "lng": 126.9914
     },
     {
       "id": "lab-seoul-oksang",
@@ -211,12 +265,20 @@
       "colorDetail": "135 기본 6,000원 (고해상 10,000원)",
       "bwPrice135": 9000,
       "bwDetail": "135 기본 9,000원 (고해상 14,000원)",
-      "specialDetail": "E-6 15,000원 (고해상 18,000원) · ECN-2 가능 (중형 미취급)",
+      "specialDetail": "",
       "scanRes": "3000×2000",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%A5%EC%83%81%ED%95%84%EB%A6%84",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "고해상 10,000 · 120 미취급",
+      "bwSub": "고해상 14,000 · 120 미취급",
+      "slidePrice135": 15000,
+      "slideSub": "고해상 18,000 · 120 미취급",
+      "cinePrice135": null,
+      "cineSub": "ECN-2 가능 (가격 확인 필요)",
+      "lat": 37.5653,
+      "lng": 127.0079
     },
     {
       "id": "lab-seoul-woosung",
@@ -235,12 +297,18 @@
       "colorDetail": "135 기본 5,000원",
       "bwPrice135": null,
       "bwDetail": "미취급/별도 확인",
-      "specialDetail": "ECN-2 시네마 8,000원",
+      "specialDetail": "",
       "scanRes": "3602×2397",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%B0%EC%84%B1%EC%83%81%EC%82%AC",
       "priceUpdated": "2026-12-02",
-      "phone": "02-764-4441"
+      "phone": "02-764-4441",
+      "colorSub": "120 미취급",
+      "bwSub": "미취급/별도 확인",
+      "cinePrice135": 8000,
+      "cineSub": "120 미취급",
+      "lat": 37.5718,
+      "lng": 126.992
     },
     {
       "id": "lab-seoul-mirim",
@@ -262,12 +330,20 @@
       "colorDetail": "135 기본 6,000원 · 120 10,000원",
       "bwPrice135": 10000,
       "bwDetail": "135 기본 10,000원 · 120 14,000원",
-      "specialDetail": "E-6 16,000원 · ECN-2 11,000원",
+      "specialDetail": "현금/계좌이체 시 고화질 스캔",
       "scanRes": "2700×1800",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%AF%B8%EB%A6%BC%EC%82%AC%EC%A7%84%EA%B4%80",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "120 10,000",
+      "bwSub": "120 14,000",
+      "slidePrice135": 16000,
+      "slideSub": "120 20,000",
+      "cinePrice135": 11000,
+      "cineSub": "120 미취급",
+      "lat": 37.5425,
+      "lng": 127.0734
     },
     {
       "id": "lab-seoul-palette",
@@ -289,13 +365,22 @@
       "colorDetail": "135 기본 5,000원 (고해상 7,000원) · 120 고해상 8,000원",
       "bwPrice135": 9000,
       "bwDetail": "135 기본 9,000원 (고해상 11,000원) · 120 고해상 13,000원",
-      "specialDetail": "E-6 7,000원 · 시네마 10,000원 (C-41 처리 주의)",
+      "specialDetail": "",
       "scanRes": "2300×1500",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8C%94%EB%A0%88%ED%8A%B8%EC%82%AC%EC%A7%84%EA%B4%80",
       "officialUrl": "https://pf.kakao.com/_ryrdT",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "officialLabel": "카카오채널",
+      "colorSub": "고해상 7,000 · 120 8,000",
+      "bwSub": "고해상 11,000 · 120 13,000",
+      "slidePrice135": 7000,
+      "slideSub": "고해상 12,000 · 120 13,000",
+      "cinePrice135": 10000,
+      "cineSub": "C-41 처리 주의 (ECN-2 아님)",
+      "lat": 37.5364,
+      "lng": 127.0722
     },
     {
       "id": "lab-seoul-island66",
@@ -313,12 +398,16 @@
       "colorDetail": "흑백 전용",
       "bwPrice135": 7000,
       "bwDetail": "현상+밀착스캔 1000DPI 7,000원 (2000DPI 10,000원)",
-      "specialDetail": "흑백 전용 · 암실 체험/교육 운영",
+      "specialDetail": "암실 체험·교육 운영",
       "scanRes": "1000~2000DPI 밀착 스캔",
       "hours": "오후 1시부터 접수 (마감·휴무 방문 전 확인)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C66",
       "priceUpdated": "2026-10",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "흑백 전용",
+      "bwSub": "2000DPI 10,000",
+      "lat": 37.5612,
+      "lng": 126.9882
     },
     {
       "id": "lab-seoul-bodabom",
@@ -339,12 +428,18 @@
       "colorDetail": "135 8,000원 · 120 8,000원",
       "bwPrice135": 10000,
       "bwDetail": "135 10,000원 · 120 10,000원",
-      "specialDetail": "E-6 16,000원 · 이마콘 X5 드럼스캔·흑백 전용액",
+      "specialDetail": "이마콘 X5 드럼스캔·흑백 전용액",
       "scanRes": "고해상·드럼스캔 옵션",
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%B3%B4%EB%8B%A4%EB%B4%84",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "120 8,000",
+      "bwSub": "120 10,000",
+      "slidePrice135": 16000,
+      "slideSub": "120 16,000",
+      "lat": 37.5618,
+      "lng": 126.991
     },
     {
       "id": "lab-seoul-timephoto",
@@ -365,13 +460,20 @@
       "colorDetail": "135 5,000원 · 120 규격별 9,000~12,000원",
       "bwPrice135": 9000,
       "bwDetail": "135 9,000원 · 120(+2,000원)",
-      "specialDetail": "E-6 10,000원 · 120(+3,000원)",
+      "specialDetail": "",
       "scanRes": "2700×1830",
       "hours": "평일 10:00~20:00 · 토 10:00~18:00 (일·공휴일 휴무)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%83%80%EC%9E%84%ED%8F%AC%ED%86%A0",
       "officialUrl": "https://www.timephoto.co.kr/",
       "priceUpdated": "2026-12-02",
-      "phone": "02-2269-5025"
+      "phone": "02-2269-5025",
+      "officialLabel": "공식",
+      "colorSub": "120 규격별 9,000~12,000",
+      "bwSub": "120(+2,000원)",
+      "slidePrice135": 10000,
+      "slideSub": "120(+3,000원)",
+      "lat": 37.5625,
+      "lng": 126.9949
     },
     {
       "id": "lab-seoul-photopia",
@@ -392,13 +494,20 @@
       "colorDetail": "135 기본 8,300원 (고해상 11,200원) · 120 7,200원",
       "bwPrice135": 14000,
       "bwDetail": "135 기본 14,000원 (고해상 18,800원) · 120 13,200원",
-      "specialDetail": "E-6 17,300원 (고해상 24,300원)",
+      "specialDetail": "",
       "scanRes": "2728×1830",
       "hours": "월~금 09:00~19:00",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%ED%94%BC%EC%95%84",
       "officialUrl": "https://www.photopia.co.kr/",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "officialLabel": "공식",
+      "colorSub": "고해상 11,200 · 120 7,200",
+      "bwSub": "고해상 18,800 · 120 13,200",
+      "slidePrice135": 17300,
+      "slideSub": "고해상 24,300 · 120 16,000",
+      "lat": 37.5639,
+      "lng": 126.9906
     },
     {
       "id": "lab-seoul-bw",
@@ -422,7 +531,11 @@
       "hours": "방문 전 확인",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20B%26W%20%ED%9D%91%EB%B0%B1%ED%98%84%EC%83%81%EC%86%8C",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "colorSub": "흑백 전용",
+      "bwSub": "현상만 6,000 · 120 6,000",
+      "lat": 37.5647,
+      "lng": 126.9925
     },
     {
       "id": "lab-seoul-hertz35",
@@ -444,12 +557,20 @@
       "colorDetail": "135 Low 5,500원 · Mid 7,000원 · High 9,000원 · 120 5,500~10,000원",
       "bwPrice135": 10000,
       "bwDetail": "135 기본 10,000원 (고해상 12,000원)",
-      "specialDetail": "E-6 15,000원 · ECN-2 10,000원 · TIFF 옵션",
+      "specialDetail": "TIFF 스캔 옵션",
       "scanRes": "최대 6000×4000",
       "hours": "평일 13:30~20:30 · 주말 12:00~20:30",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%ED%99%8D%EB%8C%80%EC%A0%90",
       "priceUpdated": "2026-10",
-      "phone": "0507-1392-3155"
+      "phone": "0507-1392-3155",
+      "colorSub": "Mid 7,000 · High 9,000 · 120 5,500~",
+      "bwSub": "고해상 12,000",
+      "slidePrice135": 15000,
+      "slideSub": "고해상 17,000",
+      "cinePrice135": 10000,
+      "cineSub": "120 미취급",
+      "lat": 37.5582,
+      "lng": 126.9258
     },
     {
       "id": "lab-seoul-eastman",
@@ -474,13 +595,15 @@
       "hours": "12:00~19:00 (월 휴무)",
       "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%EB%9E%A9",
       "priceUpdated": "2026-12-02",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "lat": 37.5706,
+      "lng": 127.0091
     },
     {
       "id": "lab-gg-dretro",
       "name": "디레트로",
       "region": "경기",
-      "area": "경기",
+      "area": "경기 · 포천시",
       "types": [
         "컬러",
         "흑백",
@@ -498,7 +621,12 @@
       "specialDetail": "",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "경기 포천시 어룡3길 88 2층",
+      "officialUrl": "https://pf.kakao.com/_dnwZn",
+      "officialLabel": "카카오채널",
+      "lat": 37.8935,
+      "lng": 127.2003
     },
     {
       "id": "lab-gg-suwon",
@@ -527,7 +655,7 @@
       "id": "lab-gg-moran",
       "name": "모란 현상소",
       "region": "경기",
-      "area": "성남",
+      "area": "경기 · 성남시",
       "types": [
         "컬러",
         "흑백"
@@ -543,8 +671,10 @@
       "bwDetail": "방문 전 확인",
       "specialDetail": "",
       "scanRes": "방문 전 확인",
-      "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "hours": "월~금 09:30~18:30 · 토 09:30~14:00 (일 휴무)",
+      "phone": "070-8826-2475",
+      "officialUrl": "http://morancolor.com/",
+      "officialLabel": "공식"
     },
     {
       "id": "lab-gg-pangyo",
@@ -572,32 +702,7 @@
       "id": "lab-dg-the35mm",
       "name": "the 35mm",
       "region": "대구",
-      "area": "대구",
-      "types": [
-        "컬러",
-        "흑백",
-        "슬라이드",
-        "영화용"
-      ],
-      "formats": [
-        "35mm",
-        "120mm"
-      ],
-      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm",
-      "colorPrice135": null,
-      "colorDetail": "방문 전 확인",
-      "bwPrice135": null,
-      "bwDetail": "방문 전 확인",
-      "specialDetail": "",
-      "scanRes": "방문 전 확인",
-      "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
-    },
-    {
-      "id": "lab-dg-daegucolor",
-      "name": "대구 칼라",
-      "region": "대구",
-      "area": "대구",
+      "area": "대구 · 중구 북성로",
       "types": [
         "컬러",
         "흑백"
@@ -606,45 +711,83 @@
         "35mm",
         "120mm"
       ],
+      "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm",
+      "colorPrice135": 6000,
+      "colorDetail": "방문 전 확인",
+      "bwPrice135": 11000,
+      "bwDetail": "방문 전 확인",
+      "specialDetail": "USB 동봉 시 파일 반송 · 북성로 쇼룸 Place35 접수",
+      "scanRes": "방문 전 확인",
+      "hours": "13:00~22:00 (변동 가능 · 방문 전 확인)",
+      "phone": "방문 전 확인",
+      "address": "대구 중구 북성로4길 12-3",
+      "colorSub": "고해상 10,000 · 120 5,000",
+      "bwSub": "120 미취급",
+      "officialUrl": "https://pf.kakao.com/_xckxoZs",
+      "officialLabel": "카카오채널",
+      "priceUpdated": "2026-11-27",
+      "lat": 35.8732,
+      "lng": 128.5898
+    },
+    {
+      "id": "lab-dg-daegucolor",
+      "name": "대구 칼라",
+      "region": "대구",
+      "area": "대구 · 중구 동성로",
+      "types": [
+        "컬러"
+      ],
+      "formats": [
+        "35mm"
+      ],
       "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%8C%80%EA%B5%AC%EC%B9%BC%EB%9D%BC",
-      "colorPrice135": null,
+      "colorPrice135": 5000,
       "colorDetail": "방문 전 확인",
       "bwPrice135": null,
       "bwDetail": "방문 전 확인",
       "specialDetail": "",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "대구 중구 동성로6길 12",
+      "colorSub": "120 미취급",
+      "priceUpdated": "2026-11-27",
+      "lat": 35.8692,
+      "lng": 128.5968
     },
     {
       "id": "lab-dg-hertz35",
       "name": "헤르츠삼오 대구점",
       "region": "대구",
-      "area": "대구",
+      "area": "대구 · 중구 동성로",
       "types": [
-        "컬러",
-        "흑백",
-        "영화용"
+        "컬러"
       ],
       "formats": [
-        "35mm",
-        "120mm"
+        "35mm"
       ],
       "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%8C%80%EA%B5%AC%EC%A0%90",
-      "colorPrice135": null,
+      "colorPrice135": 5000,
       "colorDetail": "방문 전 확인",
       "bwPrice135": null,
       "bwDetail": "방문 전 확인",
-      "specialDetail": "",
+      "specialDetail": "필름 카메라 판매·무료 대여",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "대구 중구 동성로1길 58 1층",
+      "colorSub": "120 미취급",
+      "officialUrl": "https://pf.kakao.com/_PmxjxoK",
+      "officialLabel": "카카오채널",
+      "priceUpdated": "2026-11-27",
+      "lat": 35.8668,
+      "lng": 128.595
     },
     {
       "id": "lab-dg-88film",
       "name": "88필름",
       "region": "대구",
-      "area": "대구",
+      "area": "대구 · 남구/중구 무인접수처",
       "types": [
         "컬러",
         "흑백"
@@ -658,16 +801,20 @@
       "colorDetail": "방문 전 확인",
       "bwPrice135": null,
       "bwDetail": "방문 전 확인",
-      "specialDetail": "",
+      "specialDetail": "프로젝트88 운영 · 중구 무인 접수처 운영",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "대구 남구 앞산순환로95길 27 (무인접수: 서성로 31-14 2층)",
+      "priceUpdated": "2026-11-27",
+      "lat": 35.839,
+      "lng": 128.5872
     },
     {
       "id": "lab-bs-ganji",
       "name": "간지사진관",
       "region": "부산",
-      "area": "부산",
+      "area": "부산 · 부산진구 서면",
       "types": [
         "컬러",
         "흑백"
@@ -677,14 +824,19 @@
         "120mm"
       ],
       "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B0%84%EC%A7%80%EC%82%AC%EC%A7%84%EA%B4%80",
-      "colorPrice135": null,
+      "colorPrice135": 6000,
       "colorDetail": "방문 전 확인",
       "bwPrice135": null,
       "bwDetail": "방문 전 확인",
       "specialDetail": "",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "부산 부산진구 신천대로50번길 62 2층 간지사진관",
+      "colorSub": "기본 6,000원",
+      "lat": 35.1544,
+      "lng": 129.0575,
+      "priceUpdated": "2026-12-29"
     },
     {
       "id": "lab-bs-topic",
@@ -738,7 +890,7 @@
       "id": "lab-bs-hwamok",
       "name": "화목포토",
       "region": "부산",
-      "area": "부산",
+      "area": "부산 · 해운대구",
       "types": [
         "컬러",
         "흑백"
@@ -755,36 +907,16 @@
       "specialDetail": "",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "051-704-7717",
+      "address": "부산 해운대구 세실로 64",
+      "lat": 35.1729,
+      "lng": 129.1773
     },
     {
       "id": "lab-jj-jejufilm",
       "name": "제주필름",
       "region": "제주",
-      "area": "제주",
-      "types": [
-        "컬러",
-        "흑백"
-      ],
-      "formats": [
-        "35mm",
-        "120mm"
-      ],
-      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
-      "colorPrice135": null,
-      "colorDetail": "방문 전 확인",
-      "bwPrice135": null,
-      "bwDetail": "방문 전 확인",
-      "specialDetail": "",
-      "scanRes": "방문 전 확인",
-      "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
-    },
-    {
-      "id": "lab-jj-filmlog",
-      "name": "필름로그 제주",
-      "region": "제주",
-      "area": "제주시",
+      "area": "제주 · 조천읍 함덕",
       "types": [
         "컬러",
         "흑백",
@@ -794,38 +926,79 @@
         "35mm",
         "120mm"
       ],
-      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
-      "colorPrice135": null,
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
+      "colorPrice135": 6000,
       "colorDetail": "방문 전 확인",
-      "bwPrice135": null,
+      "bwPrice135": 9000,
       "bwDetail": "방문 전 확인",
-      "specialDetail": "",
-      "scanRes": "방문 전 확인",
-      "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "specialDetail": "함덕해수욕장 건너편 · 필름 판매",
+      "scanRes": "3089×2048 (고해상 6774×4492)",
+      "hours": "10:00~18:00 (수 휴무)",
+      "phone": "방문 전 확인",
+      "address": "제주 제주시 조천읍 평사길 4-3",
+      "colorSub": "120 7,000",
+      "bwSub": "120 미취급",
+      "cinePrice135": 8000,
+      "cineSub": "120 미취급",
+      "priceUpdated": "2026-11-11",
+      "lat": 33.5416,
+      "lng": 126.6693
     },
     {
-      "id": "lab-jj-dongbang",
-      "name": "동방사진관",
+      "id": "lab-jj-filmlog",
+      "name": "필름로그 제주",
       "region": "제주",
-      "area": "제주",
+      "area": "제주 · 제주시 삼도1동",
       "types": [
         "컬러",
         "흑백"
       ],
       "formats": [
-        "35mm",
-        "120mm"
+        "35mm"
+      ],
+      "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
+      "colorPrice135": 8500,
+      "colorDetail": "방문 전 확인",
+      "bwPrice135": 11500,
+      "bwDetail": "방문 전 확인",
+      "specialDetail": "M·L 화질 선택 · 스캔 단독 가능",
+      "scanRes": "1545×1024",
+      "hours": "화~토 13:00~18:00 (일·월 휴무)",
+      "phone": "방문 전 확인",
+      "address": "제주 제주시 서광로11길 37 1층",
+      "colorSub": "고해상 11,500 · 120 미취급",
+      "bwSub": "고해상 14,500 · 120 미취급",
+      "officialUrl": "https://filmlog.co.kr/",
+      "officialLabel": "공식",
+      "priceUpdated": "2026-11-11",
+      "lat": 33.4996,
+      "lng": 126.5193
+    },
+    {
+      "id": "lab-jj-dongbang",
+      "name": "동방사진관",
+      "region": "제주",
+      "area": "제주 · 제주시",
+      "types": [
+        "컬러"
+      ],
+      "formats": [
+        "35mm"
       ],
       "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%8F%99%EB%B0%A9%EC%82%AC%EC%A7%84%EA%B4%80",
-      "colorPrice135": null,
+      "colorPrice135": 8000,
       "colorDetail": "방문 전 확인",
       "bwPrice135": null,
       "bwDetail": "방문 전 확인",
       "specialDetail": "",
       "scanRes": "방문 전 확인",
       "hours": "방문 전 확인",
-      "phone": "방문 전 확인"
+      "phone": "방문 전 확인",
+      "address": "제주 제주시 국기로 27",
+      "colorSub": "120 미취급",
+      "priceUpdated": "2026-11-11",
+      "lat": 33.5049,
+      "lng": 126.5269
     }
   ]
 }

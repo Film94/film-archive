@@ -46,6 +46,7 @@ DEFAULT_SMARTSTORE_URLS = [
     "https://smartstore.naver.com/slowlens/category/7c83685fcd974affa0b99f2d6459b99a?cp=1",
     "https://smartstore.naver.com/allycamera",
     "https://smartstore.naver.com/novasis",
+    "https://smartstore.naver.com/filmlog/category/20374017f68644dfb44b9029567351e0?cp=1",
 ]
 
 # Verified direct official sales websites (free direct HTTP check, zero Apify credit)
@@ -67,6 +68,7 @@ BLOCKED_URL_HOSTS = (
 
 STORE_LABELS = {
     "film09": "Film09",
+    "filmlog": "필름로그",
     "paulcamera": "폴카메라",
     "allycamera": "엘리카메라",
     "novasis": "novasis",
@@ -482,7 +484,7 @@ def main() -> int:
 
     today = kst_today()
     max_total = min(int(os.environ.get("MAX_TOTAL_PRODUCTS", "100")), 100)
-    max_per_store = min(int(os.environ.get("MAX_PRODUCTS_PER_STORE", "16")), max_total)
+    max_per_store = min(int(os.environ.get("MAX_PRODUCTS_PER_STORE", "14")), max_total)
     store_urls = parse_smartstore_urls()
     films_data = json.loads(FILMS_PATH.read_text(encoding="utf-8"))
 

@@ -270,6 +270,12 @@
     {
       "name": "novasis",
       "url": "https://smartstore.naver.com/novasis"
+    },
+    {
+      "name": "필름로그 (FilmLog)",
+      "url": "https://smartstore.naver.com/filmlog/category/20374017f68644dfb44b9029567351e0?cp=1",
+      "category120Url": "https://smartstore.naver.com/filmlog/category/764b4a55dd554d68804e9d7341ba7590?cp=1",
+      "notes": "실시간 접속 확인 완료: 135 필름 97개·120/110 필름 31개 등록(현재 조회된 1페이지 품절 상태, 재입고 자동 감지용 Apify 배치 편입)."
     }
   ],
   "directOfficialSalesSites": [
@@ -300,43 +306,40 @@
   ],
   "excludedNoOnlineFilmSales": [
     {
-      "name": "필름로그 (FilmLog)",
-      "url": "https://filmlog.co.kr/shop/shop_list_film.php",
-      "reason": "온라인몰은 현상권·한롤페이퍼·앨범 중심, 롤필름은 오프라인/자판기 위주"
-    },
-    {
-      "name": "망우삼림",
-      "reason": "현상·스캔·인화 전용(카카오톡 채널 접수, 온라인 롤필름 판매몰 없음)"
+      "name": "연남필름",
+      "url": "https://ynfilm.co.kr/card",
+      "reason": "직접 접속 확인: SHOP 내 '필름' 카테고리가 '상품이 없습니다' 상태, 최근 공구글 2023.08 마감, 스마트스토어 링크 없음"
     },
     {
       "name": "포토마루",
-      "url": "https://fotomaru.com/",
-      "reason": "현상·스캔·인화 주문게시판 중심 현상소(온라인 롤필름 판매몰 없음)"
+      "url": "https://fotomaru.com/index.php",
+      "reason": "직접 접속 확인: 자체 쇼핑몰·롤필름 판매 메뉴·스마트스토어 링크 없음(현상·스캔·인화 접수 전용)"
     },
     {
-      "name": "연남필름",
-      "url": "https://ynfilm.co.kr/",
-      "reason": "현상·스캔·인화·증명사진 중심 현상소(온라인 롤필름 판매몰 없음)"
-    },
-    {
-      "name": "일삼오삼육 (13536)",
-      "reason": "충무로 오프라인 현상소(공개 온라인 롤필름 판매몰 미확인)"
-    },
-    {
-      "name": "옥상필름",
-      "reason": "공개 필름 판매처/스마트스토어 미확인"
-    },
-    {
-      "name": "우성상사",
-      "reason": "종로구 오프라인 현상·판매처(공개 온라인 롤필름 판매몰 미확인)"
-    },
-    {
-      "name": "미림사진관",
-      "reason": "광진구 오프라인 현상소(공개 온라인 롤필름 판매몰 미확인)"
+      "name": "망우삼림",
+      "url": "https://pf.kakao.com/_wrxkdj",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인(카카오톡 채널 접수 중심)"
     },
     {
       "name": "팔레트사진관",
-      "reason": "광진구 오프라인 현상·인화·촬영(온라인 롤필름 판매몰 없음)"
+      "url": "https://pf.kakao.com/_ryrdT",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인(카카오톡 채널 접수 중심)"
+    },
+    {
+      "name": "일삼오삼육 (13536)",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인(충무로 오프라인 현상소)"
+    },
+    {
+      "name": "우성상사",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인(종로구 오프라인 현상소)"
+    },
+    {
+      "name": "미림사진관",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인(광진구 오프라인 현상소)"
+    },
+    {
+      "name": "옥상필름",
+      "reason": "공개 검색 기준 온라인 롤필름 판매몰/스마트스토어 미확인"
     }
   ]
 }

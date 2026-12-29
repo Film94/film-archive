@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>필름 아카이브</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <style>
     :root {
       --bg: #FBFBFD;
@@ -1193,81 +1195,126 @@
     }
 
     
+    
     .lab-price-box {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      font-size: 12.5px;
-      line-height: 1.45;
+      gap: 8px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      font-size: 13px;
+    }
+    .lab-price-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .lab-price-item + .lab-price-item {
+      padding-top: 7px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
     }
     .lab-price-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
     .lab-price-label {
-      color: var(--text-secondary);
-      font-weight: 500;
+      color: #3A3A3C;
+      font-weight: 600;
+      font-size: 12.5px;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .lab-price-val {
-      color: var(--text);
-      font-weight: 600;
+      color: #1D1D1F;
+      font-weight: 700;
+      font-size: 13.5px;
       text-align: right;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .lab-price-val.muted {
+      color: #6E6E73;
+      font-weight: 500;
+      font-size: 12px;
     }
     .lab-price-sub {
       font-size: 11.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      line-height: 1.4;
+      color: #6E6E73;
+      line-height: 1.35;
+      text-align: right;
     }
     .lab-meta-line {
       font-size: 12px;
-      color: var(--text-secondary);
+      color: #3A3A3C;
       line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .lab-meta-row {
       display: flex;
       gap: 8px;
       align-items: baseline;
-      margin-top: 3px;
     }
     .lab-meta-k {
-      min-width: 58px;
-      color: var(--text-tertiary);
+      min-width: 54px;
+      color: #6E6E73;
       font-weight: 600;
       font-size: 11.5px;
       flex-shrink: 0;
     }
     .lab-card-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
-
+    .lab-pill-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .lab-pill-color { background: #FFF3E0; color: #B45309; }
+    .lab-pill-bw { background: #1D1D1F; color: #FFFFFF; }
+    .lab-pill-slide { background: #E0F2FE; color: #0369A1; }
+    .lab-pill-cine { background: #F3E8FF; color: #6D28D9; }
+    .lab-pill-fmt { background: #FFFFFF; color: #48484A; border: 1px solid rgba(0,0,0,0.1); font-weight: 500; }
+    .lab-card-top-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
     .lab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 16px;
+      align-items: stretch;
     }
-
     .lab-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px 18px 16px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .lab-card-footer {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      align-items: center;
     }
 
     .lab-card:hover {
@@ -2486,6 +2533,205 @@
       border-left: 3px solid var(--brand-accent, transparent);
     }
 
+
+    ::selection { background: #FFE600; color: #000000; }
+    ::-moz-selection { background: #FFE600; color: #000000; }
+
+    .lab-card { cursor: pointer; }
+    .lab-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1D1D1F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .lab-map-btn:hover { opacity: 0.86; }
+
+    .lab-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 18px;
+    }
+    .lab-modal-backdrop.open { display: flex; }
+    .lab-modal-card {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lab-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lab-modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .lab-modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #1D1D1F;
+      margin: 0;
+    }
+    .lab-modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #F2F2F7;
+      color: #1D1D1F;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lab-modal-close:hover { background: #E5E5EA; }
+    .lab-modal-map {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #F2F2F7;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      position: relative;
+      z-index: 1;
+    }
+    .lab-map-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #6E6E73;
+      font-size: 13px;
+      padding: 16px;
+      text-align: center;
+    }
+    .lab-modal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: #3A3A3C;
+      line-height: 1.5;
+    }
+    .lab-modal-table-wrap {
+      background: #F5F5F7;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .lab-modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .lab-modal-table th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #6E6E73;
+      padding: 0 4px 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .lab-modal-table td {
+      padding: 8px 4px;
+      color: #1D1D1F;
+      font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      vertical-align: top;
+    }
+    .lab-modal-table tr:last-child td { border-bottom: none; padding-bottom: 2px; }
+    .lab-modal-table td:first-child { font-weight: 600; color: #3A3A3C; white-space: nowrap; }
+    .lab-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .lab-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lab-modal-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #1D1D1F;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .lab-modal-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F2F2F7;
+      color: #1D1D1F;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lab-modal-btn-ghost:hover { background: #E5E5EA; }
+    .lab-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1D1D1F;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 1300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .lab-toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -4686,13 +4932,22 @@
     "colorDetail": "135 기본 6,000원 (고해상 9,000원) · 120 7,000원 (고해상 10,000원)",
     "bwPrice135": 8000,
     "bwDetail": "135 기본 8,000원 (고해상 11,000원) · 120 8,000원 (고해상 11,000원)",
-    "specialDetail": "E-6 10,000원 · ECN-2 7,000원",
+    "specialDetail": "자가 스캔 가능 · 현상·스캔권 판매",
     "scanRes": "3000×2000 (자가 스캔 가능)",
     "hours": "월~금 12:00~20:00 · 토~일 12:00~18:00 (목 휴무)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B3%A0%EB%9E%98%EC%82%AC%EC%A7%84%EA%B4%80",
-    "officialUrl": "https://linktr.ee/goraestudio",
+    "officialUrl": "https://smartstore.naver.com/slowlens",
     "priceUpdated": "2026-12-02",
-    "phone": "02-2266-2191"
+    "phone": "02-2266-2191",
+    "officialLabel": "스마트스토어",
+    "colorSub": "고해상 9,000 · 120 7,000",
+    "bwSub": "고해상 11,000 · 120 8,000",
+    "slidePrice135": 10000,
+    "slideSub": "고해상 13,000 · 120 10,000",
+    "cinePrice135": 7000,
+    "cineSub": "고해상 8,000 · 120 미취급",
+    "lat": 37.5646,
+    "lng": 126.9923
   },
   {
     "id": "lab-seoul-filmlog",
@@ -4717,7 +4972,12 @@
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8",
     "officialUrl": "https://filmlog.co.kr/",
     "priceUpdated": "2026-12-02",
-    "phone": "02-2276-1515"
+    "phone": "02-2276-1515",
+    "officialLabel": "공식",
+    "colorSub": "고해상 11,500 · 120 미확인",
+    "bwSub": "고해상 14,500 · 120 미확인",
+    "lat": 37.5647,
+    "lng": 127.0086
   },
   {
     "id": "lab-seoul-ally",
@@ -4742,7 +5002,12 @@
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%98%EB%A6%AC%EC%B9%B4%EB%A9%94%EB%9D%BC",
     "officialUrl": "https://www.allycamera.com/films/",
     "priceUpdated": "2026-12-02",
-    "phone": "1666-0136"
+    "phone": "1666-0136",
+    "officialLabel": "공식",
+    "colorSub": "120 6,000",
+    "bwSub": "별도 문의",
+    "lat": 37.5679,
+    "lng": 126.9126
   },
   {
     "id": "lab-seoul-mangwoo",
@@ -4764,13 +5029,22 @@
     "colorDetail": "135 기본 5,000원 (고해상 10,000원) · 120 8,000원 (고해상 10,000원)",
     "bwPrice135": 9000,
     "bwDetail": "135 기본 9,000원 (고해상 13,000원) · 120 10,000원 (고해상 13,000원)",
-    "specialDetail": "E-6 14,000원 · ECN-2 10,000원",
+    "specialDetail": "",
     "scanRes": "2735×1830",
     "hours": "월~금 11:00~19:00 · 토~일 13:00~19:00 (수 휴무)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%9D%EC%9A%B0%EC%82%BC%EB%A6%BC",
     "officialUrl": "https://pf.kakao.com/_wrxkdj",
     "priceUpdated": "2026-12-02",
-    "phone": "0507-1309-0563"
+    "phone": "0507-1309-0563",
+    "officialLabel": "카카오채널",
+    "colorSub": "고해상 10,000 · 120 8,000",
+    "bwSub": "고해상 13,000 · 120 10,000",
+    "slidePrice135": 14000,
+    "slideSub": "고해상 17,000 · 120 15,000",
+    "cinePrice135": 10000,
+    "cineSub": "120 미취급",
+    "lat": 37.5665,
+    "lng": 126.9912
   },
   {
     "id": "lab-seoul-photomaru",
@@ -4792,13 +5066,22 @@
     "colorDetail": "135 기본 8,000원 (고해상 12,000원) · 120 10,000원 (고해상 18,000원)",
     "bwPrice135": 11000,
     "bwDetail": "135 기본 11,000원 (고해상 15,000원) · 120 12,000원 (고해상 20,000원)",
-    "specialDetail": "E-6 15,000원(고해상) · ECN-2 12,000원(고해상) · APS·110·127·220 가능",
+    "specialDetail": "APS·110·127·220 등 특수 포맷 가능",
     "scanRes": "2300×1500",
     "hours": "월~금 10:30~18:30 (토·일 휴무)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%EB%A7%88%EB%A3%A8",
     "officialUrl": "https://fotomaru.com/",
     "priceUpdated": "2026-12-02",
-    "phone": "070-8235-4911"
+    "phone": "070-8235-4911",
+    "officialLabel": "공식",
+    "colorSub": "고해상 12,000 · 120 10,000",
+    "bwSub": "고해상 15,000 · 120 12,000",
+    "slidePrice135": 15000,
+    "slideSub": "고해상 15,000 · 120 13,000",
+    "cinePrice135": 12000,
+    "cineSub": "고해상 12,000 · 120 미취급",
+    "lat": 37.5642,
+    "lng": 126.9901
   },
   {
     "id": "lab-seoul-yeonnam",
@@ -4820,13 +5103,22 @@
     "colorDetail": "135 고해상 8,000원 · 120 8,000원",
     "bwPrice135": null,
     "bwDetail": "120 11,000원 (135 별도 확인)",
-    "specialDetail": "E-6(120) 11,000원 · ECN-2(135) 10,000원",
+    "specialDetail": "",
     "scanRes": "3088×2048",
     "hours": "매일 10:00~19:00",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%97%B0%EB%82%A8%ED%95%84%EB%A6%84",
     "officialUrl": "https://ynfilm.co.kr/",
     "priceUpdated": "2026-12-02",
-    "phone": "010-2807-3405"
+    "phone": "010-2807-3405",
+    "officialLabel": "공식",
+    "colorSub": "고해상 8,000 · 120 8,000",
+    "bwSub": "120 11,000 (135 별도 확인)",
+    "slidePrice135": null,
+    "slideSub": "120 11,000",
+    "cinePrice135": 10000,
+    "cineSub": "120 미취급",
+    "lat": 37.5623,
+    "lng": 126.9255
   },
   {
     "id": "lab-seoul-13536",
@@ -4848,12 +5140,20 @@
     "colorDetail": "135 기본 5,500원 (고해상 10,000원) · 120 9,000원 (고해상 13,000원)",
     "bwPrice135": 10000,
     "bwDetail": "135 기본 10,000원 (고해상 14,000원) · 120 12,000원 (고해상 16,000원)",
-    "specialDetail": "E-6 10,000원 · ECN-2 16,000원 (선불 4롤 16,000원)",
+    "specialDetail": "컬러 선불 4롤 16,000원",
     "scanRes": "2681×1807",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%BC%EC%82%BC%EC%98%A4%EC%82%BC%EC%9C%A1",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "고해상 10,000 · 120 9,000",
+    "bwSub": "고해상 14,000 · 120 12,000",
+    "slidePrice135": 10000,
+    "slideSub": "고해상 14,000 · 120 12,000",
+    "cinePrice135": 16000,
+    "cineSub": "120 미취급",
+    "lat": 37.5637,
+    "lng": 126.9914
   },
   {
     "id": "lab-seoul-oksang",
@@ -4874,12 +5174,20 @@
     "colorDetail": "135 기본 6,000원 (고해상 10,000원)",
     "bwPrice135": 9000,
     "bwDetail": "135 기본 9,000원 (고해상 14,000원)",
-    "specialDetail": "E-6 15,000원 (고해상 18,000원) · ECN-2 가능 (중형 미취급)",
+    "specialDetail": "",
     "scanRes": "3000×2000",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%98%A5%EC%83%81%ED%95%84%EB%A6%84",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "고해상 10,000 · 120 미취급",
+    "bwSub": "고해상 14,000 · 120 미취급",
+    "slidePrice135": 15000,
+    "slideSub": "고해상 18,000 · 120 미취급",
+    "cinePrice135": null,
+    "cineSub": "ECN-2 가능 (가격 확인 필요)",
+    "lat": 37.5653,
+    "lng": 127.0079
   },
   {
     "id": "lab-seoul-woosung",
@@ -4898,12 +5206,18 @@
     "colorDetail": "135 기본 5,000원",
     "bwPrice135": null,
     "bwDetail": "미취급/별도 확인",
-    "specialDetail": "ECN-2 시네마 8,000원",
+    "specialDetail": "",
     "scanRes": "3602×2397",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%B0%EC%84%B1%EC%83%81%EC%82%AC",
     "priceUpdated": "2026-12-02",
-    "phone": "02-764-4441"
+    "phone": "02-764-4441",
+    "colorSub": "120 미취급",
+    "bwSub": "미취급/별도 확인",
+    "cinePrice135": 8000,
+    "cineSub": "120 미취급",
+    "lat": 37.5718,
+    "lng": 126.992
   },
   {
     "id": "lab-seoul-mirim",
@@ -4925,12 +5239,20 @@
     "colorDetail": "135 기본 6,000원 · 120 10,000원",
     "bwPrice135": 10000,
     "bwDetail": "135 기본 10,000원 · 120 14,000원",
-    "specialDetail": "E-6 16,000원 · ECN-2 11,000원",
+    "specialDetail": "현금/계좌이체 시 고화질 스캔",
     "scanRes": "2700×1800",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%AF%B8%EB%A6%BC%EC%82%AC%EC%A7%84%EA%B4%80",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "120 10,000",
+    "bwSub": "120 14,000",
+    "slidePrice135": 16000,
+    "slideSub": "120 20,000",
+    "cinePrice135": 11000,
+    "cineSub": "120 미취급",
+    "lat": 37.5425,
+    "lng": 127.0734
   },
   {
     "id": "lab-seoul-palette",
@@ -4952,13 +5274,22 @@
     "colorDetail": "135 기본 5,000원 (고해상 7,000원) · 120 고해상 8,000원",
     "bwPrice135": 9000,
     "bwDetail": "135 기본 9,000원 (고해상 11,000원) · 120 고해상 13,000원",
-    "specialDetail": "E-6 7,000원 · 시네마 10,000원 (C-41 처리 주의)",
+    "specialDetail": "",
     "scanRes": "2300×1500",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8C%94%EB%A0%88%ED%8A%B8%EC%82%AC%EC%A7%84%EA%B4%80",
     "officialUrl": "https://pf.kakao.com/_ryrdT",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "officialLabel": "카카오채널",
+    "colorSub": "고해상 7,000 · 120 8,000",
+    "bwSub": "고해상 11,000 · 120 13,000",
+    "slidePrice135": 7000,
+    "slideSub": "고해상 12,000 · 120 13,000",
+    "cinePrice135": 10000,
+    "cineSub": "C-41 처리 주의 (ECN-2 아님)",
+    "lat": 37.5364,
+    "lng": 127.0722
   },
   {
     "id": "lab-seoul-island66",
@@ -4976,12 +5307,16 @@
     "colorDetail": "흑백 전용",
     "bwPrice135": 7000,
     "bwDetail": "현상+밀착스캔 1000DPI 7,000원 (2000DPI 10,000원)",
-    "specialDetail": "흑백 전용 · 암실 체험/교육 운영",
+    "specialDetail": "암실 체험·교육 운영",
     "scanRes": "1000~2000DPI 밀착 스캔",
     "hours": "오후 1시부터 접수 (마감·휴무 방문 전 확인)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C66",
     "priceUpdated": "2026-10",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "흑백 전용",
+    "bwSub": "2000DPI 10,000",
+    "lat": 37.5612,
+    "lng": 126.9882
   },
   {
     "id": "lab-seoul-bodabom",
@@ -5002,12 +5337,18 @@
     "colorDetail": "135 8,000원 · 120 8,000원",
     "bwPrice135": 10000,
     "bwDetail": "135 10,000원 · 120 10,000원",
-    "specialDetail": "E-6 16,000원 · 이마콘 X5 드럼스캔·흑백 전용액",
+    "specialDetail": "이마콘 X5 드럼스캔·흑백 전용액",
     "scanRes": "고해상·드럼스캔 옵션",
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%B3%B4%EB%8B%A4%EB%B4%84",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "120 8,000",
+    "bwSub": "120 10,000",
+    "slidePrice135": 16000,
+    "slideSub": "120 16,000",
+    "lat": 37.5618,
+    "lng": 126.991
   },
   {
     "id": "lab-seoul-timephoto",
@@ -5028,13 +5369,20 @@
     "colorDetail": "135 5,000원 · 120 규격별 9,000~12,000원",
     "bwPrice135": 9000,
     "bwDetail": "135 9,000원 · 120(+2,000원)",
-    "specialDetail": "E-6 10,000원 · 120(+3,000원)",
+    "specialDetail": "",
     "scanRes": "2700×1830",
     "hours": "평일 10:00~20:00 · 토 10:00~18:00 (일·공휴일 휴무)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%83%80%EC%9E%84%ED%8F%AC%ED%86%A0",
     "officialUrl": "https://www.timephoto.co.kr/",
     "priceUpdated": "2026-12-02",
-    "phone": "02-2269-5025"
+    "phone": "02-2269-5025",
+    "officialLabel": "공식",
+    "colorSub": "120 규격별 9,000~12,000",
+    "bwSub": "120(+2,000원)",
+    "slidePrice135": 10000,
+    "slideSub": "120(+3,000원)",
+    "lat": 37.5625,
+    "lng": 126.9949
   },
   {
     "id": "lab-seoul-photopia",
@@ -5055,13 +5403,20 @@
     "colorDetail": "135 기본 8,300원 (고해상 11,200원) · 120 7,200원",
     "bwPrice135": 14000,
     "bwDetail": "135 기본 14,000원 (고해상 18,800원) · 120 13,200원",
-    "specialDetail": "E-6 17,300원 (고해상 24,300원)",
+    "specialDetail": "",
     "scanRes": "2728×1830",
     "hours": "월~금 09:00~19:00",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%8F%AC%ED%86%A0%ED%94%BC%EC%95%84",
     "officialUrl": "https://www.photopia.co.kr/",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "officialLabel": "공식",
+    "colorSub": "고해상 11,200 · 120 7,200",
+    "bwSub": "고해상 18,800 · 120 13,200",
+    "slidePrice135": 17300,
+    "slideSub": "고해상 24,300 · 120 16,000",
+    "lat": 37.5639,
+    "lng": 126.9906
   },
   {
     "id": "lab-seoul-bw",
@@ -5085,7 +5440,11 @@
     "hours": "방문 전 확인",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20B%26W%20%ED%9D%91%EB%B0%B1%ED%98%84%EC%83%81%EC%86%8C",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "colorSub": "흑백 전용",
+    "bwSub": "현상만 6,000 · 120 6,000",
+    "lat": 37.5647,
+    "lng": 126.9925
   },
   {
     "id": "lab-seoul-hertz35",
@@ -5107,12 +5466,20 @@
     "colorDetail": "135 Low 5,500원 · Mid 7,000원 · High 9,000원 · 120 5,500~10,000원",
     "bwPrice135": 10000,
     "bwDetail": "135 기본 10,000원 (고해상 12,000원)",
-    "specialDetail": "E-6 15,000원 · ECN-2 10,000원 · TIFF 옵션",
+    "specialDetail": "TIFF 스캔 옵션",
     "scanRes": "최대 6000×4000",
     "hours": "평일 13:30~20:30 · 주말 12:00~20:30",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%ED%99%8D%EB%8C%80%EC%A0%90",
     "priceUpdated": "2026-10",
-    "phone": "0507-1392-3155"
+    "phone": "0507-1392-3155",
+    "colorSub": "Mid 7,000 · High 9,000 · 120 5,500~",
+    "bwSub": "고해상 12,000",
+    "slidePrice135": 15000,
+    "slideSub": "고해상 17,000",
+    "cinePrice135": 10000,
+    "cineSub": "120 미취급",
+    "lat": 37.5582,
+    "lng": 126.9258
   },
   {
     "id": "lab-seoul-eastman",
@@ -5137,13 +5504,15 @@
     "hours": "12:00~19:00 (월 휴무)",
     "url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B4%EC%8A%A4%ED%8A%B8%EB%A7%8C%EB%9E%A9",
     "priceUpdated": "2026-12-02",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "lat": 37.5706,
+    "lng": 127.0091
   },
   {
     "id": "lab-gg-dretro",
     "name": "디레트로",
     "region": "경기",
-    "area": "경기",
+    "area": "경기 · 포천시",
     "types": [
       "컬러",
       "흑백",
@@ -5161,7 +5530,12 @@
     "specialDetail": "",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "경기 포천시 어룡3길 88 2층",
+    "officialUrl": "https://pf.kakao.com/_dnwZn",
+    "officialLabel": "카카오채널",
+    "lat": 37.8935,
+    "lng": 127.2003
   },
   {
     "id": "lab-gg-suwon",
@@ -5190,7 +5564,7 @@
     "id": "lab-gg-moran",
     "name": "모란 현상소",
     "region": "경기",
-    "area": "성남",
+    "area": "경기 · 성남시",
     "types": [
       "컬러",
       "흑백"
@@ -5206,8 +5580,10 @@
     "bwDetail": "방문 전 확인",
     "specialDetail": "",
     "scanRes": "방문 전 확인",
-    "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "hours": "월~금 09:30~18:30 · 토 09:30~14:00 (일 휴무)",
+    "phone": "070-8826-2475",
+    "officialUrl": "http://morancolor.com/",
+    "officialLabel": "공식"
   },
   {
     "id": "lab-gg-pangyo",
@@ -5235,32 +5611,7 @@
     "id": "lab-dg-the35mm",
     "name": "the 35mm",
     "region": "대구",
-    "area": "대구",
-    "types": [
-      "컬러",
-      "흑백",
-      "슬라이드",
-      "영화용"
-    ],
-    "formats": [
-      "35mm",
-      "120mm"
-    ],
-    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm",
-    "colorPrice135": null,
-    "colorDetail": "방문 전 확인",
-    "bwPrice135": null,
-    "bwDetail": "방문 전 확인",
-    "specialDetail": "",
-    "scanRes": "방문 전 확인",
-    "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
-  },
-  {
-    "id": "lab-dg-daegucolor",
-    "name": "대구 칼라",
-    "region": "대구",
-    "area": "대구",
+    "area": "대구 · 중구 북성로",
     "types": [
       "컬러",
       "흑백"
@@ -5269,45 +5620,83 @@
       "35mm",
       "120mm"
     ],
+    "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20the%2035mm",
+    "colorPrice135": 6000,
+    "colorDetail": "방문 전 확인",
+    "bwPrice135": 11000,
+    "bwDetail": "방문 전 확인",
+    "specialDetail": "USB 동봉 시 파일 반송 · 북성로 쇼룸 Place35 접수",
+    "scanRes": "방문 전 확인",
+    "hours": "13:00~22:00 (변동 가능 · 방문 전 확인)",
+    "phone": "방문 전 확인",
+    "address": "대구 중구 북성로4길 12-3",
+    "colorSub": "고해상 10,000 · 120 5,000",
+    "bwSub": "120 미취급",
+    "officialUrl": "https://pf.kakao.com/_xckxoZs",
+    "officialLabel": "카카오채널",
+    "priceUpdated": "2026-11-27",
+    "lat": 35.8732,
+    "lng": 128.5898
+  },
+  {
+    "id": "lab-dg-daegucolor",
+    "name": "대구 칼라",
+    "region": "대구",
+    "area": "대구 · 중구 동성로",
+    "types": [
+      "컬러"
+    ],
+    "formats": [
+      "35mm"
+    ],
     "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EB%8C%80%EA%B5%AC%EC%B9%BC%EB%9D%BC",
-    "colorPrice135": null,
+    "colorPrice135": 5000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
     "bwDetail": "방문 전 확인",
     "specialDetail": "",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "대구 중구 동성로6길 12",
+    "colorSub": "120 미취급",
+    "priceUpdated": "2026-11-27",
+    "lat": 35.8692,
+    "lng": 128.5968
   },
   {
     "id": "lab-dg-hertz35",
     "name": "헤르츠삼오 대구점",
     "region": "대구",
-    "area": "대구",
+    "area": "대구 · 중구 동성로",
     "types": [
-      "컬러",
-      "흑백",
-      "영화용"
+      "컬러"
     ],
     "formats": [
-      "35mm",
-      "120mm"
+      "35mm"
     ],
     "url": "https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%ED%97%A4%EB%A5%B4%EC%B8%A0%EC%82%BC%EC%98%A4%20%EB%8C%80%EA%B5%AC%EC%A0%90",
-    "colorPrice135": null,
+    "colorPrice135": 5000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
     "bwDetail": "방문 전 확인",
-    "specialDetail": "",
+    "specialDetail": "필름 카메라 판매·무료 대여",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "대구 중구 동성로1길 58 1층",
+    "colorSub": "120 미취급",
+    "officialUrl": "https://pf.kakao.com/_PmxjxoK",
+    "officialLabel": "카카오채널",
+    "priceUpdated": "2026-11-27",
+    "lat": 35.8668,
+    "lng": 128.595
   },
   {
     "id": "lab-dg-88film",
     "name": "88필름",
     "region": "대구",
-    "area": "대구",
+    "area": "대구 · 남구/중구 무인접수처",
     "types": [
       "컬러",
       "흑백"
@@ -5321,16 +5710,20 @@
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
     "bwDetail": "방문 전 확인",
-    "specialDetail": "",
+    "specialDetail": "프로젝트88 운영 · 중구 무인 접수처 운영",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "대구 남구 앞산순환로95길 27 (무인접수: 서성로 31-14 2층)",
+    "priceUpdated": "2026-11-27",
+    "lat": 35.839,
+    "lng": 128.5872
   },
   {
     "id": "lab-bs-ganji",
     "name": "간지사진관",
     "region": "부산",
-    "area": "부산",
+    "area": "부산 · 부산진구 서면",
     "types": [
       "컬러",
       "흑백"
@@ -5340,14 +5733,19 @@
       "120mm"
     ],
     "url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B0%84%EC%A7%80%EC%82%AC%EC%A7%84%EA%B4%80",
-    "colorPrice135": null,
+    "colorPrice135": 6000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
     "bwDetail": "방문 전 확인",
     "specialDetail": "",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "부산 부산진구 신천대로50번길 62 2층 간지사진관",
+    "colorSub": "기본 6,000원",
+    "lat": 35.1544,
+    "lng": 129.0575,
+    "priceUpdated": "2026-12-29"
   },
   {
     "id": "lab-bs-topic",
@@ -5401,7 +5799,7 @@
     "id": "lab-bs-hwamok",
     "name": "화목포토",
     "region": "부산",
-    "area": "부산",
+    "area": "부산 · 해운대구",
     "types": [
       "컬러",
       "흑백"
@@ -5418,36 +5816,16 @@
     "specialDetail": "",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "051-704-7717",
+    "address": "부산 해운대구 세실로 64",
+    "lat": 35.1729,
+    "lng": 129.1773
   },
   {
     "id": "lab-jj-jejufilm",
     "name": "제주필름",
     "region": "제주",
-    "area": "제주",
-    "types": [
-      "컬러",
-      "흑백"
-    ],
-    "formats": [
-      "35mm",
-      "120mm"
-    ],
-    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
-    "colorPrice135": null,
-    "colorDetail": "방문 전 확인",
-    "bwPrice135": null,
-    "bwDetail": "방문 전 확인",
-    "specialDetail": "",
-    "scanRes": "방문 전 확인",
-    "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
-  },
-  {
-    "id": "lab-jj-filmlog",
-    "name": "필름로그 제주",
-    "region": "제주",
-    "area": "제주시",
+    "area": "제주 · 조천읍 함덕",
     "types": [
       "컬러",
       "흑백",
@@ -5457,38 +5835,79 @@
       "35mm",
       "120mm"
     ],
-    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
-    "colorPrice135": null,
+    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%ED%95%84%EB%A6%84",
+    "colorPrice135": 6000,
     "colorDetail": "방문 전 확인",
-    "bwPrice135": null,
+    "bwPrice135": 9000,
     "bwDetail": "방문 전 확인",
-    "specialDetail": "",
-    "scanRes": "방문 전 확인",
-    "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "specialDetail": "함덕해수욕장 건너편 · 필름 판매",
+    "scanRes": "3089×2048 (고해상 6774×4492)",
+    "hours": "10:00~18:00 (수 휴무)",
+    "phone": "방문 전 확인",
+    "address": "제주 제주시 조천읍 평사길 4-3",
+    "colorSub": "120 7,000",
+    "bwSub": "120 미취급",
+    "cinePrice135": 8000,
+    "cineSub": "120 미취급",
+    "priceUpdated": "2026-11-11",
+    "lat": 33.5416,
+    "lng": 126.6693
   },
   {
-    "id": "lab-jj-dongbang",
-    "name": "동방사진관",
+    "id": "lab-jj-filmlog",
+    "name": "필름로그 제주",
     "region": "제주",
-    "area": "제주",
+    "area": "제주 · 제주시 삼도1동",
     "types": [
       "컬러",
       "흑백"
     ],
     "formats": [
-      "35mm",
-      "120mm"
+      "35mm"
+    ],
+    "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%95%84%EB%A6%84%EB%A1%9C%EA%B7%B8%20%EC%A0%9C%EC%A3%BC",
+    "colorPrice135": 8500,
+    "colorDetail": "방문 전 확인",
+    "bwPrice135": 11500,
+    "bwDetail": "방문 전 확인",
+    "specialDetail": "M·L 화질 선택 · 스캔 단독 가능",
+    "scanRes": "1545×1024",
+    "hours": "화~토 13:00~18:00 (일·월 휴무)",
+    "phone": "방문 전 확인",
+    "address": "제주 제주시 서광로11길 37 1층",
+    "colorSub": "고해상 11,500 · 120 미취급",
+    "bwSub": "고해상 14,500 · 120 미취급",
+    "officialUrl": "https://filmlog.co.kr/",
+    "officialLabel": "공식",
+    "priceUpdated": "2026-11-11",
+    "lat": 33.4996,
+    "lng": 126.5193
+  },
+  {
+    "id": "lab-jj-dongbang",
+    "name": "동방사진관",
+    "region": "제주",
+    "area": "제주 · 제주시",
+    "types": [
+      "컬러"
+    ],
+    "formats": [
+      "35mm"
     ],
     "url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%8F%99%EB%B0%A9%EC%82%AC%EC%A7%84%EA%B4%80",
-    "colorPrice135": null,
+    "colorPrice135": 8000,
     "colorDetail": "방문 전 확인",
     "bwPrice135": null,
     "bwDetail": "방문 전 확인",
     "specialDetail": "",
     "scanRes": "방문 전 확인",
     "hours": "방문 전 확인",
-    "phone": "방문 전 확인"
+    "phone": "방문 전 확인",
+    "address": "제주 제주시 국기로 27",
+    "colorSub": "120 미취급",
+    "priceUpdated": "2026-11-11",
+    "lat": 33.5049,
+    "lng": 126.5269
   }
 ];
 
@@ -6502,56 +6921,85 @@
       }
       emptyState.classList.add("hidden");
 
-      const fmtWon = (v) => typeof v === "number" ? `${v.toLocaleString("ko-KR")}원` : "확인 필요";
+      const fmtWon = (v) => `${v.toLocaleString("ko-KR")}원`;
+      const pillClass = (t) => {
+        if (t === "컬러") return "lab-pill-badge lab-pill-color";
+        if (t === "흑백") return "lab-pill-badge lab-pill-bw";
+        if (t === "슬라이드") return "lab-pill-badge lab-pill-slide";
+        if (t === "영화용") return "lab-pill-badge lab-pill-cine";
+        return "lab-pill-badge lab-pill-fmt";
+      };
+
+      const renderPriceItem = (label, price, sub) => {
+        const hasNum = typeof price === "number";
+        const valHtml = hasNum
+          ? `<span class="lab-price-val">${fmtWon(price)}</span>`
+          : `<span class="lab-price-val muted">${escapeHtml(sub || "방문 전 확인")}</span>`;
+        const subHtml = hasNum && sub ? `<div class="lab-price-sub">${escapeHtml(sub)}</div>` : "";
+        return `<div class="lab-price-item"><div class="lab-price-row"><span class="lab-price-label">${label}</span>${valHtml}</div>${subHtml}</div>`;
+      };
 
       if (state.view === "card") {
         cardView.classList.remove("hidden");
         listView.classList.add("hidden");
-        cardView.innerHTML = list.map(l => `
-          <article class="lab-card" style="box-shadow:none;">
+        cardView.innerHTML = list.map(l => {
+          const rows = [];
+          if ((l.types || []).includes("컬러") || typeof l.colorPrice135 === "number") {
+            rows.push(renderPriceItem("컬러 (C-41)", l.colorPrice135, l.colorSub || l.colorDetail));
+          }
+          if ((l.types || []).includes("흑백") || typeof l.bwPrice135 === "number") {
+            rows.push(renderPriceItem("흑백 (B&W)", l.bwPrice135, l.bwSub || l.bwDetail));
+          }
+          if ((l.types || []).includes("슬라이드") || typeof l.slidePrice135 === "number") {
+            rows.push(renderPriceItem("슬라이드 (E-6)", l.slidePrice135, l.slideSub || "방문 전 확인"));
+          }
+          if ((l.types || []).includes("영화용") || typeof l.cinePrice135 === "number") {
+            rows.push(renderPriceItem("영화용 (ECN-2)", l.cinePrice135, l.cineSub || "방문 전 확인"));
+          }
+          if (rows.length === 0) {
+            rows.push(renderPriceItem("현상 가격", null, "방문 전 확인"));
+          }
+          const offLabel = l.officialLabel || "공식";
+          return `
+          <article class="lab-card" data-lab-id="${escapeHtml(l.id)}">
             <div>
               <div class="lab-card-head">
                 <h2 class="lab-name">${escapeHtml(l.name)}</h2>
                 <span class="lab-region-pill">${escapeHtml(l.region)}</span>
               </div>
               <div class="lab-area">${escapeHtml(l.area || "")}${l.address ? " · " + escapeHtml(l.address) : ""}</div>
+              <div class="lab-card-top-tags">
+                ${(l.types || []).map(t => `<span class="${pillClass(t)}">${escapeHtml(t)}</span>`).join("")}
+                ${(l.formats || []).map(fm => `<span class="lab-pill-badge lab-pill-fmt">${escapeHtml(fm)}</span>`).join("")}
+              </div>
             </div>
             <div class="lab-price-box">
-              <div class="lab-price-row">
-                <span class="lab-price-label">컬러 (C-41)</span>
-                <span class="lab-price-val">${typeof l.colorPrice135 === "number" ? fmtWon(l.colorPrice135) : escapeHtml(l.colorDetail || "방문 전 확인")}</span>
-              </div>
-              ${typeof l.colorPrice135 === "number" && l.colorDetail ? `<div class="lab-price-sub">${escapeHtml(l.colorDetail)}</div>` : ""}
-              <div class="lab-price-row" style="margin-top:4px;">
-                <span class="lab-price-label">흑백 (B&amp;W)</span>
-                <span class="lab-price-val">${typeof l.bwPrice135 === "number" ? fmtWon(l.bwPrice135) : escapeHtml(l.bwDetail || "방문 전 확인")}</span>
-              </div>
-              ${typeof l.bwPrice135 === "number" && l.bwDetail ? `<div class="lab-price-sub">${escapeHtml(l.bwDetail)}</div>` : ""}
+              ${rows.join("")}
             </div>
             <div class="lab-meta-line">
-              ${l.specialDetail ? `<div class="lab-meta-row"><span class="lab-meta-k">특수·옵션</span><span>${escapeHtml(l.specialDetail)}</span></div>` : ""}
-              <div class="lab-meta-row"><span class="lab-meta-k">기본 스캔</span><span>${escapeHtml(l.scanRes || "방문 전 확인")}</span></div>
               <div class="lab-meta-row"><span class="lab-meta-k">영업시간</span><span>${escapeHtml(l.hours || "방문 전 확인")}</span></div>
               <div class="lab-meta-row"><span class="lab-meta-k">전화번호</span><span class="tabular">${escapeHtml(l.phone || "방문 전 확인")}</span></div>
-            </div>
-            <div class="lab-tags">
-              ${(l.types || []).map(t => `<span class="lab-tag">${escapeHtml(t)}</span>`).join("")}
-              ${(l.formats || []).map(fm => `<span class="lab-tag fmt">${escapeHtml(fm)}</span>`).join("")}
+              <div class="lab-meta-row"><span class="lab-meta-k">기본 스캔</span><span>${escapeHtml(l.scanRes || "방문 전 확인")}</span></div>
+              ${l.specialDetail ? `<div class="lab-meta-row"><span class="lab-meta-k">비고</span><span>${escapeHtml(l.specialDetail)}</span></div>` : ""}
             </div>
             <div class="lab-card-footer">
               <div class="lab-card-links">
-                <a class="seller-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-                  지도 검색 <span aria-hidden="true">↗</span>
-                </a>
-                ${l.officialUrl ? `<a class="seller-link" href="${escapeHtml(l.officialUrl)}" target="_blank" rel="noopener noreferrer">공식 <span aria-hidden="true">↗</span></a>` : ""}
+                <button type="button" class="lab-map-btn" data-open-lab="${escapeHtml(l.id)}">지도 보기</button>
+                ${l.officialUrl ? `<a class="seller-link" href="${escapeHtml(l.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offLabel)} <span aria-hidden="true">↗</span></a>` : ""}
               </div>
             </div>
-          </article>
-        `).join("");
+          </article>`;
+        }).join("");
       } else {
         cardView.classList.add("hidden");
         listView.classList.remove("hidden");
-        listBody.innerHTML = list.map(l => `
+        listBody.innerHTML = list.map(l => {
+          const specialParts = [];
+          if (typeof l.slidePrice135 === "number") specialParts.push(`E-6 ${fmtWon(l.slidePrice135)}`);
+          if (typeof l.cinePrice135 === "number") specialParts.push(`ECN-2 ${fmtWon(l.cinePrice135)}`);
+          if (l.scanRes && l.scanRes !== "방문 전 확인") specialParts.push(l.scanRes);
+          const offLabel = l.officialLabel || "공식";
+          return `
           <tr>
             <td>
               <div class="list-name">${escapeHtml(l.name)}</div>
@@ -6559,15 +7007,28 @@
             </td>
             <td class="list-spec tabular">${typeof l.colorPrice135 === "number" ? `<strong>${fmtWon(l.colorPrice135)}</strong>` : escapeHtml(l.colorDetail || "확인 필요")}</td>
             <td class="list-spec tabular">${typeof l.bwPrice135 === "number" ? `<strong>${fmtWon(l.bwPrice135)}</strong>` : escapeHtml(l.bwDetail || "확인 필요")}</td>
-            <td class="list-spec">${escapeHtml(l.scanRes || "방문 전 확인")}${l.specialDetail ? " · " + escapeHtml(l.specialDetail) : ""}</td>
+            <td class="list-spec">${escapeHtml(specialParts.join(" · ") || "방문 전 확인")}</td>
             <td class="list-spec">${escapeHtml(l.hours || "방문 전 확인")}${l.phone && l.phone !== "방문 전 확인" ? `<div style="margin-top:2px;font-variant-numeric:tabular-nums;">${escapeHtml(l.phone)}</div>` : ""}</td>
             <td class="col-actions">
-              <a class="seller-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">지도 ↗</a>
-              ${l.officialUrl ? `<a class="seller-link" style="margin-left:8px;" href="${escapeHtml(l.officialUrl)}" target="_blank" rel="noopener noreferrer">공식 ↗</a>` : ""}
+              <button type="button" class="lab-map-btn" data-open-lab="${escapeHtml(l.id)}">지도</button>
+              ${l.officialUrl ? `<a class="seller-link" style="margin-left:8px;" href="${escapeHtml(l.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(offLabel)} ↗</a>` : ""}
             </td>
-          </tr>
-        `).join("");
+          </tr>`;
+        }).join("");
       }
+
+      document.querySelectorAll("[data-open-lab]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLabMapModal(btn.getAttribute("data-open-lab"));
+        });
+      });
+      document.querySelectorAll(".lab-card[data-lab-id]").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a") || e.target.closest("button")) return;
+          openLabMapModal(card.getAttribute("data-lab-id"));
+        });
+      });
     }
 
     /* === MEMO MODAL === */
@@ -7022,5 +7483,167 @@
       });
     }
 </script>
+
+  <div id="labMapModal" class="lab-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+    <div class="lab-modal-card">
+      <div class="lab-modal-head">
+        <div class="lab-modal-title-wrap">
+          <h2 id="labModalTitle" class="lab-modal-title"></h2>
+          <span id="labModalRegion" class="lab-region-pill"></span>
+        </div>
+        <button id="labModalClose" class="lab-modal-close" type="button" aria-label="닫기">×</button>
+      </div>
+      <div id="labModalMap" class="lab-modal-map"></div>
+      <div id="labModalInfo" class="lab-modal-info"></div>
+      <div class="lab-modal-table-wrap">
+        <table class="lab-modal-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>35mm (135)</th>
+              <th>중형 (120)</th>
+            </tr>
+          </thead>
+          <tbody id="labModalPriceBody"></tbody>
+        </table>
+      </div>
+      <div class="lab-modal-footer">
+        <div class="lab-modal-actions">
+          <a id="labModalMapLink" class="lab-modal-btn-primary" href="#" target="_blank" rel="noopener noreferrer">지도에서 보기 ↗</a>
+          <a id="labModalOfficialLink" class="lab-modal-btn-ghost hidden" href="#" target="_blank" rel="noopener noreferrer">공식 ↗</a>
+        </div>
+        <button id="labModalShareBtn" class="lab-modal-btn-ghost" type="button">공유</button>
+      </div>
+    </div>
+  </div>
+  <div id="labToast" class="lab-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let _labLeafletMap = null;
+    let _activeLab = null;
+
+    function showLabToast(msg) {
+      const el = document.getElementById("labToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function parse120Price(sub, fallback) {
+      if (!sub) return fallback || "별도 문의";
+      const s = String(sub);
+      if (s.includes("미취급")) return "미취급";
+      const m = s.match(/120\s*([0-9,]+(?:\s*~\s*[0-9,]+)?|\([+-][0-9,]+원\))/);
+      if (m) return m[1].includes("원") || m[1].includes("(") ? m[1] : m[1] + "원";
+      if (s.includes("미확인")) return "방문 전 확인";
+      return fallback || "별도 문의";
+    }
+
+    function format135Cell(price, sub, detail) {
+      if (typeof price === "number") {
+        const base = price.toLocaleString("ko-KR") + "원";
+        const hi = String(sub || detail || "").match(/(고해상\s*[0-9,]+|Mid\s*[0-9,]+\s*·\s*High\s*[0-9,]+|2000DPI\s*[0-9,]+)/);
+        return hi ? `${base}<br><span style="font-size:11px;color:#6E6E73;">${escapeHtml(hi[1])}</span>` : base;
+      }
+      if (detail && detail.includes("흑백 전용")) return "흑백 전용";
+      if (sub && sub.includes("가능")) return escapeHtml(sub);
+      return "별도 문의";
+    }
+
+    function openLabMapModal(labId) {
+      const lab = LABS.find(l => l.id === labId);
+      if (!lab) return;
+      _activeLab = lab;
+
+      document.getElementById("labModalTitle").textContent = lab.name;
+      document.getElementById("labModalRegion").textContent = lab.region;
+
+      const infoParts = [];
+      if (lab.address) infoParts.push(`<div><strong>주소</strong> · ${escapeHtml(lab.address)}</div>`);
+      else if (lab.area) infoParts.push(`<div><strong>위치</strong> · ${escapeHtml(lab.area)} (상세 주소 방문 전 확인)</div>`);
+      infoParts.push(`<div><strong>영업시간</strong> · ${escapeHtml(lab.hours || "방문 전 확인")}</div>`);
+      if (lab.phone && lab.phone !== "방문 전 확인") infoParts.push(`<div><strong>전화</strong> · <span class="tabular">${escapeHtml(lab.phone)}</span></div>`);
+      if (lab.scanRes && lab.scanRes !== "방문 전 확인") infoParts.push(`<div><strong>기본 스캔</strong> · ${escapeHtml(lab.scanRes)}</div>`);
+      document.getElementById("labModalInfo").innerHTML = infoParts.join("");
+
+      const rows = [
+        ["컬러 (C-41)", format135Cell(lab.colorPrice135, lab.colorSub, lab.colorDetail), escapeHtml(parse120Price(lab.colorSub, (lab.formats || []).includes("120mm") ? "별도 문의" : "미취급"))],
+        ["흑백 (B&W)", format135Cell(lab.bwPrice135, lab.bwSub, lab.bwDetail), escapeHtml(parse120Price(lab.bwSub, (lab.formats || []).includes("120mm") ? "별도 문의" : "미취급"))],
+        ["슬라이드 (E-6)", format135Cell(lab.slidePrice135, lab.slideSub, ""), escapeHtml(parse120Price(lab.slideSub, (lab.types || []).includes("슬라이드") ? "별도 문의" : "미취급"))],
+        ["영화용 (ECN-2)", format135Cell(lab.cinePrice135, lab.cineSub, ""), escapeHtml(parse120Price(lab.cineSub, (lab.types || []).includes("영화용") ? "별도 문의" : "미취급"))],
+      ];
+      document.getElementById("labModalPriceBody").innerHTML = rows.map(([k, v135, v120]) => `
+        <tr><td>${k}</td><td>${v135}</td><td>${v120}</td></tr>
+      `).join("");
+
+      document.getElementById("labModalMapLink").href = lab.url || "#";
+      const offEl = document.getElementById("labModalOfficialLink");
+      if (lab.officialUrl) {
+        offEl.href = lab.officialUrl;
+        offEl.textContent = `${lab.officialLabel || "공식"} ↗`;
+        offEl.classList.remove("hidden");
+      } else {
+        offEl.classList.add("hidden");
+      }
+
+      const backdrop = document.getElementById("labMapModal");
+      backdrop.classList.add("open");
+
+      const mapEl = document.getElementById("labModalMap");
+      if (_labLeafletMap) {
+        _labLeafletMap.remove();
+        _labLeafletMap = null;
+      }
+
+      if (typeof lab.lat === "number" && typeof lab.lng === "number" && typeof L !== "undefined") {
+        mapEl.innerHTML = "";
+        setTimeout(() => {
+          _labLeafletMap = L.map(mapEl, { zoomControl: true, attributionControl: false }).setView([lab.lat, lab.lng], 16);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(_labLeafletMap);
+          L.marker([lab.lat, lab.lng]).addTo(_labLeafletMap);
+        }, 60);
+      } else {
+        mapEl.innerHTML = `<div class="lab-map-fallback"><div>상세 좌표가 아직 확인되지 않았습니다.</div><div style="font-size:12px;">아래 <strong>지도에서 보기 ↗</strong>로 네이버 지도에서 바로 확인하세요.</div></div>`;
+      }
+    }
+
+    function closeLabMapModal() {
+      document.getElementById("labMapModal")?.classList.remove("open");
+      if (_labLeafletMap) {
+        _labLeafletMap.remove();
+        _labLeafletMap = null;
+      }
+      _activeLab = null;
+    }
+
+    document.getElementById("labModalClose")?.addEventListener("click", closeLabMapModal);
+    document.getElementById("labMapModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "labMapModal") closeLabMapModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLabMapModal();
+    });
+    document.getElementById("labModalShareBtn")?.addEventListener("click", async () => {
+      if (!_activeLab) return;
+      const text = `${_activeLab.name} (${_activeLab.region}) - ${_activeLab.address || _activeLab.area || ""}\n${_activeLab.url || ""}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: _activeLab.name, text, url: _activeLab.url || location.href });
+        } else {
+          await navigator.clipboard.writeText(text);
+          showLabToast("현상소 정보를 복사했습니다.");
+        }
+      } catch (_) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showLabToast("현상소 정보를 복사했습니다.");
+        } catch (__) {
+          showLabToast("복사에 실패했습니다.");
+        }
+      }
+    });
+  </script>
+
 </body>
 </html>
